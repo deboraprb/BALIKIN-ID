@@ -22,11 +22,21 @@
             </ul>
 
             <div class="navbar-actions">
-                <x-notification-dropdown />
+                @auth
+                     <x-notification-dropdown />
+                    <a href="{{ route('user.dashboard') }}" class="btn btn-outline-dark rounded-pill px-3">
+                        Dashboard
+                     </a>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-outline-dark rounded-pill px-3">
+                        Masuk
+                     </a>
+                 @endauth
+
                 <x-primary-button href="#reportModal" data-bs-toggle="modal" data-bs-target="#reportModal">
                     Report an item
                     <span aria-hidden="true">↗</span>
-                </x-primary-button>
+                 </x-primary-button>
             </div>
         </div>
     </div>
