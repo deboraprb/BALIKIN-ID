@@ -28,6 +28,12 @@
     </header>
 
     <main class="max-w-6xl mx-auto px-4 py-8">
+        @if (session('success'))
+            <div class="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium rounded-2xl px-4 py-3">
+                {{ session('success') }}
+            </div>
+        @endif
+
         {{-- Header & Filter --}}
         <div class="bg-amber-50/80 border border-amber-200/70 rounded-3xl p-6 mb-8">
             <span class="inline-block text-xs font-bold uppercase tracking-wider bg-amber-200/80 text-amber-900 px-3 py-1 rounded-full mb-2">
@@ -81,10 +87,22 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 @foreach ($items as $item)
                     <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-                        <div class="h-36 bg-amber-100/60 flex items-center justify-center px-4">
-                            <span class="text-xs font-semibold text-amber-900 bg-amber-200/80 px-3 py-1 rounded-full">
-                                {{ $item->category_name ?? 'Barang Temuan' }}
-                            </span>
+                        <div class="relative h-44 bg-amber-100/60 flex items-center justify-center overflow-hidden">
+                            @if (!empty($item->photo_path))
+                                <img src="{{ asset('storage/' . $item->photo_path) }}"
+                                     alt="{{ $item->title ?? 'Foto barang temuan' }}"
+                                     class="w-full h-full object-cover">
+                            @else
+                                <span class="text-xs font-semibold text-amber-900 bg-amber-200/80 px-3 py-1 rounded-full">
+                                    {{ $item->category_name ?? 'Barang Temuan' }}
+                                </span>
+                            @endif
+
+                            @if (!empty($item->photo_path))
+                                <span class="absolute top-2.5 left-2.5 text-[11px] font-semibold text-amber-950 bg-white/90 backdrop-blur px-2.5 py-0.5 rounded-full shadow-sm">
+                                    {{ $item->category_name ?? 'Barang Temuan' }}
+                                </span>
+                            @endif
                         </div>
 
                         <div class="p-4 flex-1 flex flex-col justify-between">

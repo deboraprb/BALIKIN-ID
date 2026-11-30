@@ -35,6 +35,7 @@ class FoundItemController extends Controller
                 'reports.description',
                 'reports.event_at',
                 'reports.location_area',
+                'reports.photo_path',
                 'reports.status',
                 'reports.published_at',
                 'categories.name as category_name'
@@ -45,7 +46,6 @@ class FoundItemController extends Controller
         return view('found.index', compact('items', 'categories'));
     }
 
-    // --- MULAI DARI SINI DITAMBAHKAN ---
     public function create()
     {
         $categories = DB::table('categories')
@@ -67,7 +67,13 @@ class FoundItemController extends Controller
             'location_area' => ['required', 'string', 'max:255'],
             'private_location_details' => ['nullable', 'string'],
             'private_identification_details' => ['nullable', 'string'],
+            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ]);
+
+        $photoPath = null;
+        if ($request->hasFile('photo')) {
+            $photoPath = $request->file('photo')->store('found-items', 'public');
+        }
 
         $userId = auth()->id() ?? DB::table('users')->value('id') ?? 1;
         $now = now();
@@ -80,6 +86,7 @@ class FoundItemController extends Controller
             'description' => $validated['description'],
             'event_at' => $validated['event_at'] ?? $now,
             'location_area' => $validated['location_area'],
+            'photo_path' => $photoPath,
             'private_location_details' => $validated['private_location_details'] ?? null,
             'private_identification_details' => $validated['private_identification_details'] ?? null,
             'status' => 'published',
@@ -90,5 +97,4 @@ class FoundItemController extends Controller
 
         return redirect('/found-items')->with('success', 'Laporan barang temuan berhasil disimpan.');
     }
-    // --- SAMPAI SINI ---
 }
