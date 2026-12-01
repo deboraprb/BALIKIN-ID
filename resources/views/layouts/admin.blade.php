@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#fff8e7">
+        <meta name="description" content="@yield('description', 'Panel Administrasi Balikin.ID')">
+        <title>@yield('title', 'Panel Admin — Balikin.ID')</title>
+
+        @fonts
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body class="admin-body">
+        <a class="skip-link" href="#konten-admin">Lewati ke konten utama</a>
+
+        <header class="admin-topbar sticky-top">
+            <div class="container d-flex align-items-center justify-content-between py-3 gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <x-brand-logo :href="route('admin.dashboard')" label="Dasbor Admin Balikin.ID" />
+                    <span class="admin-badge-role d-none d-sm-inline-flex">Administrator</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a href="{{ url('/') }}" class="btn btn-sm btn-outline-dark rounded-pill px-3">Beranda</a>
+                    <a href="{{ route('user.dashboard') }}" class="btn btn-sm btn-outline-dark rounded-pill px-3">Dasbor Pengguna</a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-light border rounded-pill px-3">Keluar</button>
+                    </form>
+                </div>
+            </div>
+        </header>
+
+        <div class="container admin-layout">
+            <aside class="admin-sidebar" aria-label="Navigasi Admin">
+                <a class="admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.dashboard') }}">
+                    Dasbor Admin
+                </a>
+                <a class="admin-nav-link {{ request()->routeIs('admin.reports.*') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.reports.index') }}">
+                    Manajemen Laporan
+                </a>
+                <a class="admin-nav-link {{ request()->routeIs('admin.users.*') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.users.index') }}">
+                    Manajemen Pengguna
+                </a>
+                <a class="admin-nav-link {{ request()->routeIs('admin.categories.*') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.categories.index') }}">
+                    Manajemen Kategori
+                </a>
+                <a class="admin-nav-link {{ request()->routeIs('admin.activities.*') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.activities.index') }}">
+                    Log Aktivitas
+                </a>
+            </aside>
+
+            <main id="konten-admin" class="min-w-0">
+                @if (session('success'))
+                    <div class="alert alert-success rounded-4 mb-4" role="status">{{ session('success') }}</div>
+                @endif
+
+                @if ($errors->any())
+                    <div class="alert alert-danger rounded-4 mb-4" role="alert">
+                        <ul class="mb-0 ps-3">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                @yield('content')
+            </main>
+        </div>
+    </body>
+</html>
