@@ -1,6 +1,6 @@
 @extends('layouts.lost')
 
-@section('title', 'Daftar Barang Temuan — Balikin.ID')
+@section('title', 'Daftar Barang Temuan â€” Balikin.ID')
 @section('description', 'Temukan barang yang berhasil diamankan dan cocokkan dengan laporan kehilangan di Balikin.ID.')
 
 @section('header-action')
@@ -60,6 +60,9 @@
         <section class="lost-report-grid" aria-label="Daftar laporan barang temuan">
             @foreach ($items as $item)
                 <article class="lost-report-card">
+                    @if (!empty($item->photo))
+                        <div style="margin-bottom: 10px; border-radius: 8px; overflow: hidden;"><img src="{{ asset('storage/' . $item->photo) }}" alt="{{ $item->title }}" style="width: 100%; height: 160px; object-fit: cover; display: block;"></div>
+                    @endif
                     <div class="lost-report-card__top">
                         <span class="lost-status lost-status--found">Barang Temuan</span>
                         <span class="lost-report-card__category">{{ $item->category_name ?? 'Lainnya' }}</span>
@@ -77,7 +80,7 @@
                     <div class="lost-report-card__footer">
                         <span class="lost-report-card__category">Status: Aktif</span>
                         <a class="lost-report-card__detail-link" href="{{ route('found.show', $item->id) }}">
-                            Lihat Detail →
+                            Lihat Detail &rarr;
                         </a>
                     </div>
                 </article>

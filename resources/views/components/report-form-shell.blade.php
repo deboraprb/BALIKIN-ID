@@ -25,7 +25,7 @@
         </div>
     @endif
 
-    <form class="lost-report-form" action="{{ $action }}" method="{{ strtoupper($method) === 'GET' ? 'GET' : 'POST' }}">
+    <form class="lost-report-form" action="{{ $action }}" method="{{ strtoupper($method) === 'GET' ? 'GET' : 'POST' }}" enctype="multipart/form-data">
         @if (strtoupper($method) !== 'GET')
             @csrf
             @if (!in_array(strtoupper($method), ['GET', 'POST'], true))

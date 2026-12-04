@@ -39,6 +39,9 @@ class FoundItemController extends Controller
                 'reports.id',
                 'reports.title',
                 'reports.description',
+                'reports.photo',
+                'reports.latitude',
+                'reports.longitude',
                 'reports.event_at',
                 'reports.location_area',
                 'reports.status',
@@ -68,6 +71,9 @@ class FoundItemController extends Controller
             'title' => ['required', 'string', 'max:160'],
             'category_id' => ['required', 'integer', 'exists:categories,id'],
             'description' => ['required', 'string'],
+            'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'event_at' => ['nullable', 'date'],
             'location_area' => ['required', 'string', 'max:255'],
             'private_location_details' => ['nullable', 'string'],
@@ -81,6 +87,11 @@ class FoundItemController extends Controller
                 ->withErrors(['email' => 'Silakan masuk terlebih dahulu untuk mengirim laporan barang temuan.']);
         }
 
+        $photoPath = null;
+        if ($request->hasFile('photo')) {
+            $photoPath = $request->file('photo')->store('found-items', 'public');
+        }
+
         $now = now();
 
         $report = new Report();
@@ -89,6 +100,9 @@ class FoundItemController extends Controller
         $report->type = ReportType::FOUND;
         $report->title = $validated['title'];
         $report->description = $validated['description'];
+        $report->photo = $photoPath;
+        $report->latitude = $validated['latitude'] ?? null;
+        $report->longitude = $validated['longitude'] ?? null;
         $report->event_at = $validated['event_at'] ?? $now;
         $report->location_area = $validated['location_area'];
         $report->private_location_details = $validated['private_location_details'] ?? null;
@@ -112,6 +126,9 @@ class FoundItemController extends Controller
                 'type',
                 'title',
                 'description',
+                'photo',
+                'latitude',
+                'longitude',
                 'event_at',
                 'location_area',
                 'status',
