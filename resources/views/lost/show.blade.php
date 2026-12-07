@@ -19,6 +19,12 @@
 
         <h1>{{ $report->title }}</h1>
 
+        @if ($report->photo)
+            <div style="margin: 16px 0; border-radius: 12px; overflow: hidden;">
+                <img src="{{ asset('storage/' . $report->photo) }}" alt="{{ $report->title }}" style="display: block; width: 100%; max-height: 360px; object-fit: cover;">
+            </div>
+        @endif
+
         <div class="lost-detail-meta">
             <div class="lost-detail-meta__item">
                 <span class="lost-detail-meta__label">Kategori</span>
@@ -37,10 +43,6 @@
         </div>
 
         <p class="lost-detail-description">{{ $report->description }}</p>
-
-        <div class="lost-detail-notice">
-            <strong>Perlindungan Privasi:</strong> Ciri khusus atau bukti kepemilikan disimpan secara rahasia oleh sistem untuk membantu verifikasi kepemilikan yang sah.
-        </div>
 
         <div class="lost-form-actions mt-4">
             <a class="lost-button lost-button--light" href="{{ route('lost.index') }}">← Kembali ke Daftar</a>

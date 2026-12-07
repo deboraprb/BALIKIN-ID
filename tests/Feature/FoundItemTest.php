@@ -29,6 +29,9 @@ class FoundItemTest extends TestCase
         $createResponse->assertSee('Simpan Laporan Temuan');
         $createResponse->assertSee('value="Dompet hitam"', false);
         $createResponse->assertSee('lost-form-card', false);
+        $createResponse->assertSee('id="foto-barang"', false);
+        $createResponse->assertSee('id="peta-lokasi"', false);
+        $createResponse->assertSee('Gunakan Lokasi Saya');
     }
 
     public function test_found_item_report_can_be_stored_and_public_detail_hides_private_fields(): void

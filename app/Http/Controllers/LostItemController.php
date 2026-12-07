@@ -28,7 +28,7 @@ class LostItemController extends Controller
                 $query->where('category_id', $request->input('category'));
             })
             ->when($request->filled('location'), function ($query) use ($request) {
-                $query->where('location_area', 'like', '%' . $request->input('location') . '%');
+                $query->where('location_area', 'like', '%'.$request->input('location').'%');
             })
             ->orderByDesc('published_at')
             ->get();
@@ -53,22 +53,31 @@ class LostItemController extends Controller
             'title' => ['required', 'string', 'max:160'],
             'category_id' => ['required', 'integer', 'exists:categories,id'],
             'description' => ['required', 'string'],
+            'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'extensions:jpg,jpeg,png,webp', 'max:10240'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'event_at' => ['nullable', 'date'],
             'location_area' => ['required', 'string', 'max:255'],
-            'private_identification_details' => ['nullable', 'string'],
         ]);
+
+        $photoPath = null;
+        if ($request->hasFile('photo')) {
+            $photoPath = $request->file('photo')->store('lost-items', 'public');
+        }
 
         $now = now();
 
-        $report = new Report();
+        $report = new Report;
         $report->user_id = $request->user()->id;
         $report->category_id = $validated['category_id'];
         $report->type = ReportType::LOST;
         $report->title = $validated['title'];
         $report->description = $validated['description'];
+        $report->photo = $photoPath;
+        $report->latitude = $validated['latitude'] ?? null;
+        $report->longitude = $validated['longitude'] ?? null;
         $report->event_at = $validated['event_at'] ?? null;
         $report->location_area = $validated['location_area'];
-        $report->private_identification_details = $validated['private_identification_details'] ?? null;
         $report->status = ReportStatus::PUBLISHED;
         $report->published_at = $now;
         $report->save();
@@ -88,6 +97,7 @@ class LostItemController extends Controller
                 'type',
                 'title',
                 'description',
+                'photo',
                 'event_at',
                 'location_area',
                 'status',

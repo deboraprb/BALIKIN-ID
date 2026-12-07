@@ -60,6 +60,11 @@
         <section class="lost-report-grid" aria-label="Daftar laporan barang hilang">
             @foreach ($reports as $report)
                 <article class="lost-report-card">
+                    @if ($report->photo)
+                        <div style="margin-bottom: 10px; border-radius: 8px; overflow: hidden;">
+                            <img src="{{ asset('storage/' . $report->photo) }}" alt="{{ $report->title }}" style="width: 100%; height: 160px; object-fit: cover; display: block;">
+                        </div>
+                    @endif
                     <div class="lost-report-card__top">
                         <span class="lost-status">Sedang Dicari</span>
                         <span class="lost-report-card__category">{{ $report->category?->name ?? 'Lainnya' }}</span>

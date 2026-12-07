@@ -103,23 +103,11 @@
             @enderror
         </div>
 
-        <section class="lost-private-panel" aria-labelledby="judul-detail-rahasia">
-            <h2 id="judul-detail-rahasia">DETAIL RAHASIA (TIDAK DITAMPILKAN KE PUBLIK)</h2>
-
-            <div class="lost-field">
-                <label for="bukti-kepemilikan">Ciri Khusus / Bukti Kepemilikan</label>
-                <textarea
-                    class="lost-control lost-control--textarea"
-                    id="bukti-kepemilikan"
-                    name="private_identification_details"
-                    rows="2"
-                    placeholder="Contoh: isi dompet, nomor seri, tanda khusus, atau goresan tertentu"
-                >{{ old('private_identification_details') }}</textarea>
-                <span class="lost-field__hint">Informasi tambahan ini hanya digunakan untuk memverifikasi kepemilikan barang secara aman.</span>
-                @error('private_identification_details')
-                    <span class="lost-field__error">{{ $message }}</span>
-                @enderror
-            </div>
-        </section>
+        <x-report-photo-map-fields
+            photo-label="Foto Barang Hilang (Maks. 10 MB)"
+            map-title="Titik Lokasi Perkiraan Barang Hilang"
+            map-instructions="Klik pada peta atau geser pin untuk menandai perkiraan lokasi barang hilang."
+            coordinates-label="Koordinat lokasi perkiraan barang hilang:"
+        />
     </x-report-form-shell>
 @endsection
