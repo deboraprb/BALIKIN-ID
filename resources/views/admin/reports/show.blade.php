@@ -36,7 +36,31 @@
                 </dl>
             </div>
 
-            <div class="admin-card p-4" style="background: #fffdf3; border-color: #ffdf80;">
+            <div class="admin-card p-4 mb-4">
+                <h2 class="h5 fw-bold mb-3">Foto Barang dari Pelapor</h2>
+                @if ($report->photo)
+                    <div class="rounded-4 overflow-hidden border mb-2" style="max-width: 560px;">
+                        <img
+                            src="{{ asset('storage/' . $report->photo) }}"
+                            alt="{{ $report->title }}"
+                            class="img-fluid w-100"
+                            style="max-height: 360px; object-fit: cover;"
+                        >
+                    </div>
+                    <a href="{{ asset('storage/' . $report->photo) }}" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-decoration-underline">
+                        Buka foto ukuran penuh ↗
+                    </a>
+                @else
+                    <p class="small text-muted mb-0">Pelapor tidak mengunggah gambar barang.</p>
+                @endif
+            </div>
+
+            <div class="admin-card p-4 mb-4">
+                <h2 class="h5 fw-bold mb-3">Titik Lokasi Perkiraan Barang</h2>
+                <x-admin-report-map :report="$report" map-id="admin-report-detail-map" />
+            </div>
+
+            <div class="admin-card p-4 mb-4" style="background: #fffdf3; border-color: #ffdf80;">
                 <h2 class="h6 fw-bold text-uppercase mb-3" style="color: #87421b;">Detail Rahasia Verifikasi (Hanya Admin)</h2>
                 <dl class="row mb-0">
                     <dt class="col-sm-4 text-muted">Titik Lokasi Spesifik</dt>
@@ -45,6 +69,84 @@
                     <dt class="col-sm-4 text-muted">Ciri Khusus / Bukti</dt>
                     <dd class="col-sm-8 mb-0">{{ $privateIdentification ?: 'Tidak dicantumkan' }}</dd>
                 </dl>
+            </div>
+
+            <div class="admin-card p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h2 class="h5 fw-bold mb-0">Pengajuan Klaim &amp; Bukti Pendukung ({{ $report->claims->count() }})</h2>
+                    <a href="{{ route('admin.claims.index', ['q' => $report->title]) }}" class="small fw-semibold text-decoration-underline">
+                        Buka di Manajemen Klaim
+                    </a>
+                </div>
+
+                @forelse ($report->claims as $claim)
+                    @php
+                        $claimStatusValue = $claim->status instanceof \BackedEnum ? $claim->status->value : (string) $claim->status;
+                        $isClaimPending = in_array($claimStatusValue, ['pending', 'more_info_requested'], true);
+                    @endphp
+                    <div class="border rounded-4 p-3 mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                            <div>
+                                <div class="fw-semibold">{{ $claim->claimant?->name ?? 'Pengguna' }}</div>
+                                <div class="small text-muted">
+                                    {{ $claim->claimant?->email ?? '-' }} • {{ $claim->created_at->translatedFormat('d M Y, H:i') }} WIB
+                                </div>
+                            </div>
+                            <x-status-badge :status="$claim->status" />
+                        </div>
+
+                        <div class="small mb-2">
+                            <strong>Bukti Kepemilikan / Ciri Khusus:</strong>
+                            <div>{{ ($decryptedClaimProofs[$claim->id] ?? null) ?: '-' }}</div>
+                        </div>
+
+                        @if ($claim->claimant_message)
+                            <div class="small mb-2">
+                                <strong>Keterangan Tambahan:</strong>
+                                <div>{{ $claim->claimant_message }}</div>
+                            </div>
+                        @endif
+
+                        @if ($claim->evidence_path)
+                            <div class="mt-2 mb-3">
+                                <div class="small fw-semibold mb-1">Gambar Bukti Klaim:</div>
+                                <div class="rounded-3 overflow-hidden border mb-1" style="max-width: 320px;">
+                                    <img
+                                        src="{{ asset('storage/' . $claim->evidence_path) }}"
+                                        alt="Bukti klaim oleh {{ $claim->claimant?->name ?? 'pengklaim' }}"
+                                        class="img-fluid w-100"
+                                        style="max-height: 220px; object-fit: cover;"
+                                    >
+                                </div>
+                                <a href="{{ asset('storage/' . $claim->evidence_path) }}" target="_blank" rel="noopener noreferrer" class="small text-decoration-underline">
+                                    Lihat gambar bukti penuh ↗
+                                </a>
+                            </div>
+                        @else
+                            <div class="small text-muted mb-2">Tidak ada gambar bukti klaim yang diunggah.</div>
+                        @endif
+
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            <a href="{{ route('admin.claims.show', $claim) }}" class="btn btn-sm btn-outline-dark rounded-pill px-3">
+                                Lihat Detail Klaim
+                            </a>
+                            @if ($isClaimPending)
+                                <form method="POST" action="{{ route('admin.claims.approve', $claim) }}" onsubmit="return confirm('Setujui klaim ini dan nyatakan cocok?');">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="btn btn-sm btn-success rounded-pill px-3">Setujui Klaim</button>
+                                </form>
+                                <form method="POST" action="{{ route('admin.claims.reject', $claim) }}" onsubmit="return confirm('Tolak klaim ini?');">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Tolak Klaim</button>
+                                </form>
+                            @endif
+                        </div>
+                    </div>
+                @empty
+                    <p class="small text-muted mb-0">Belum ada pengajuan klaim untuk laporan ini.</p>
+                @endforelse
             </div>
         </div>
 

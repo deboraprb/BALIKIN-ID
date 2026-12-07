@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\Admin\AdminActivityController;
 use App\Http\Controllers\Admin\AdminCategoryController;
+use App\Http\Controllers\Admin\AdminClaimController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminReportController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\FoundItemController;
 use App\Http\Controllers\LostItemController;
 use App\Http\Controllers\UserController;
@@ -33,6 +35,7 @@ Route::middleware(['auth', 'role:user,admin'])->group(function () {
     Route::put('/profile/password', [UserController::class, 'updatePassword'])->name('user.password.update');
     Route::post('/notifications/{id}/read', [UserController::class, 'markNotificationRead'])->name('user.notifications.read');
     Route::post('/notifications/read-all', [UserController::class, 'markAllNotificationsRead'])->name('user.notifications.readAll');
+    Route::post('/reports/{report}/claims', [ClaimController::class, 'store'])->name('claims.store');
 });
 
 Route::middleware(['auth', 'role:admin'])
@@ -45,6 +48,11 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/reports/{report}', [AdminReportController::class, 'show'])->name('reports.show');
         Route::patch('/reports/{report}/status', [AdminReportController::class, 'updateStatus'])->name('reports.updateStatus');
         Route::delete('/reports/{report}', [AdminReportController::class, 'destroy'])->name('reports.destroy');
+
+        Route::get('/claims', [AdminClaimController::class, 'index'])->name('claims.index');
+        Route::get('/claims/{claim}', [AdminClaimController::class, 'show'])->name('claims.show');
+        Route::patch('/claims/{claim}/approve', [AdminClaimController::class, 'approve'])->name('claims.approve');
+        Route::patch('/claims/{claim}/reject', [AdminClaimController::class, 'reject'])->name('claims.reject');
 
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
         Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');

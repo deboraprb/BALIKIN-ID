@@ -133,5 +133,9 @@ return [
         'status' => 'status',
         'sort_order' => 'urutan tampilan',
         'slug' => 'slug kategori',
+        'ownership_proof' => 'bukti kepemilikan / ciri khusus',
+        'claimant_message' => 'keterangan tambahan',
+        'evidence' => 'foto bukti pendukung',
+        'review_notes' => 'catatan verifikasi',
     ],
 ];

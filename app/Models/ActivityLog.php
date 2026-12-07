@@ -40,7 +40,7 @@ class ActivityLog extends Model
      */
     public static function record(User $actor, string $action, ?Model $subject = null, array $metadata = []): self
     {
-        $log = new self();
+        $log = new self;
         $log->actor_id = $actor->id;
         $log->actor_role_snapshot = $actor->role instanceof \BackedEnum ? $actor->role->value : (string) $actor->role;
         $log->action = $action;
@@ -63,6 +63,8 @@ class ActivityLog extends Model
             'admin.category.created' => 'Menambahkan kategori baru',
             'admin.category.updated' => 'Mengubah data kategori',
             'admin.category.toggled' => 'Mengubah status aktif kategori',
+            'admin.claim.approved' => 'Menyetujui klaim barang',
+            'admin.claim.rejected' => 'Menolak klaim barang',
             default => ucfirst(str_replace(['.', '_'], ' ', $this->action)),
         };
     }
@@ -72,14 +74,14 @@ class ActivityLog extends Model
         $parts = [];
         $meta = $this->metadata ?? [];
 
-        if (!empty($meta['title'])) {
-            $parts[] = 'Laporan: ' . $meta['title'];
-        } elseif (!empty($meta['name'])) {
-            $parts[] = 'Target: ' . $meta['name'];
+        if (! empty($meta['title'])) {
+            $parts[] = 'Laporan: '.$meta['title'];
+        } elseif (! empty($meta['name'])) {
+            $parts[] = 'Target: '.$meta['name'];
         }
 
-        if (!empty($meta['from']) && !empty($meta['to'])) {
-            $parts[] = '(' . self::translateStatusKey((string) $meta['from']) . ' → ' . self::translateStatusKey((string) $meta['to']) . ')';
+        if (! empty($meta['from']) && ! empty($meta['to'])) {
+            $parts[] = '('.self::translateStatusKey((string) $meta['from']).' → '.self::translateStatusKey((string) $meta['to']).')';
         }
 
         return implode(' ', $parts);
@@ -95,6 +97,9 @@ class ActivityLog extends Model
             'rejected' => 'Ditolak',
             'active' => 'Aktif',
             'suspended' => 'Dinonaktifkan',
+            'pending' => 'Menunggu Verifikasi',
+            'approved' => 'Disetujui',
+            'completed' => 'Selesai',
             default => $key,
         };
     }

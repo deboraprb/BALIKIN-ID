@@ -39,6 +39,15 @@
                 <a class="admin-nav-link {{ request()->routeIs('admin.reports.*') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.reports.index') }}">
                     Manajemen Laporan
                 </a>
+                <a class="admin-nav-link {{ request()->routeIs('admin.claims.*') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.claims.index') }}">
+                    <span>Manajemen Klaim</span>
+                    @php
+                        $pendingClaimsBadge = \App\Models\Claim::query()->where('status', \App\Enums\ClaimStatus::PENDING->value)->count();
+                    @endphp
+                    @if ($pendingClaimsBadge > 0)
+                        <span class="badge rounded-pill text-bg-dark">{{ $pendingClaimsBadge }}</span>
+                    @endif
+                </a>
                 <a class="admin-nav-link {{ request()->routeIs('admin.users.*') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.users.index') }}">
                     Manajemen Pengguna
                 </a>

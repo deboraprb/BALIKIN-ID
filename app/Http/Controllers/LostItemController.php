@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ClaimStatus;
 use App\Enums\ReportStatus;
 use App\Enums\ReportType;
 use App\Models\Category;
+use App\Models\Claim;
 use App\Models\Report;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -93,11 +95,14 @@ class LostItemController extends Controller
             ->with('category')
             ->select([
                 'id',
+                'user_id',
                 'category_id',
                 'type',
                 'title',
                 'description',
                 'photo',
+                'latitude',
+                'longitude',
                 'event_at',
                 'location_area',
                 'status',
@@ -106,9 +111,18 @@ class LostItemController extends Controller
             ])
             ->where('id', $id)
             ->whereRaw('LOWER(type) = ?', ['lost'])
-            ->where('status', ReportStatus::PUBLISHED->value)
+            ->whereIn('status', [ReportStatus::PUBLISHED->value, ReportStatus::RESOLVED->value])
             ->firstOrFail();
 
-        return view('lost.show', compact('report'));
+        $userClaim = auth()->check()
+            ? Claim::query()
+                ->where('report_id', $report->id)
+                ->where('claimant_id', auth()->id())
+                ->whereNotIn('status', [ClaimStatus::WITHDRAWN->value])
+                ->latest()
+                ->first()
+            : null;
+
+        return view('lost.show', compact('report', 'userClaim'));
     }
 }

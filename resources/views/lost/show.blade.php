@@ -44,6 +44,8 @@
 
         <p class="lost-detail-description">{{ $report->description }}</p>
 
+        <x-report-claim-section :report="$report" :existing-claim="$userClaim ?? null" />
+
         <div class="lost-form-actions mt-4">
             <a class="lost-button lost-button--light" href="{{ route('lost.index') }}">← Kembali ke Daftar</a>
         </div>

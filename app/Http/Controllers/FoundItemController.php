@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ClaimStatus;
 use App\Enums\ReportStatus;
 use App\Enums\ReportType;
+use App\Models\Claim;
 use App\Models\Report;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,7 +33,7 @@ class FoundItemController extends Controller
         }
 
         if ($request->filled('location')) {
-            $query->where('reports.location_area', 'like', '%' . $request->location . '%');
+            $query->where('reports.location_area', 'like', '%'.$request->location.'%');
         }
 
         $items = $query
@@ -81,7 +83,7 @@ class FoundItemController extends Controller
         ]);
 
         $userId = auth()->id() ?? DB::table('users')->value('id');
-        if (!$userId) {
+        if (! $userId) {
             return redirect()
                 ->route('login')
                 ->withErrors(['email' => 'Silakan masuk terlebih dahulu untuk mengirim laporan barang temuan.']);
@@ -94,7 +96,7 @@ class FoundItemController extends Controller
 
         $now = now();
 
-        $report = new Report();
+        $report = new Report;
         $report->user_id = $userId;
         $report->category_id = $validated['category_id'];
         $report->type = ReportType::FOUND;
@@ -122,6 +124,7 @@ class FoundItemController extends Controller
             ->with('category')
             ->select([
                 'id',
+                'user_id',
                 'category_id',
                 'type',
                 'title',
@@ -137,9 +140,18 @@ class FoundItemController extends Controller
             ])
             ->where('id', $id)
             ->whereRaw('LOWER(type) = ?', ['found'])
-            ->where('status', ReportStatus::PUBLISHED->value)
+            ->whereIn('status', [ReportStatus::PUBLISHED->value, ReportStatus::RESOLVED->value])
             ->firstOrFail();
 
-        return view('found.show', compact('item'));
+        $userClaim = auth()->check()
+            ? Claim::query()
+                ->where('report_id', $item->id)
+                ->where('claimant_id', auth()->id())
+                ->whereNotIn('status', [ClaimStatus::WITHDRAWN->value])
+                ->latest()
+                ->first()
+            : null;
+
+        return view('found.show', compact('item', 'userClaim'));
     }
 }

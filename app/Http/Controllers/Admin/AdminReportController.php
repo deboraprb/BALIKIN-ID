@@ -32,7 +32,7 @@ class AdminReportController extends Controller
                 $query->where('category_id', $request->integer('category'));
             })
             ->when($request->filled('q'), function ($query) use ($request) {
-                $keyword = '%' . $request->string('q')->toString() . '%';
+                $keyword = '%'.$request->string('q')->toString().'%';
                 $query->where(function ($subQuery) use ($keyword) {
                     $subQuery->where('title', 'like', $keyword)
                         ->orWhere('location_area', 'like', $keyword);
@@ -47,7 +47,9 @@ class AdminReportController extends Controller
 
     public function show(Report $report): View
     {
-        $report->load(['category', 'user']);
+        $report->load(['category', 'user', 'claims' => function ($query) {
+            $query->with(['claimant', 'reviewer'])->latest();
+        }]);
 
         $rawPrivate = DB::table('reports')
             ->where('id', $report->id)
@@ -63,7 +65,24 @@ class AdminReportController extends Controller
             $rawPrivate?->private_identification_details,
         );
 
-        return view('admin.reports.show', compact('report', 'privateLocation', 'privateIdentification'));
+        $rawClaimProofs = DB::table('claims')
+            ->where('report_id', $report->id)
+            ->pluck('ownership_proof', 'id');
+
+        $decryptedClaimProofs = [];
+        foreach ($report->claims as $claim) {
+            $decryptedClaimProofs[$claim->id] = $this->readEncryptedOrPlain(
+                fn () => $claim->ownership_proof,
+                $rawClaimProofs[$claim->id] ?? null,
+            );
+        }
+
+        return view('admin.reports.show', compact(
+            'report',
+            'privateLocation',
+            'privateIdentification',
+            'decryptedClaimProofs',
+        ));
     }
 
     public function updateStatus(Request $request, Report $report): RedirectResponse

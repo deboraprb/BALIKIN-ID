@@ -916,6 +916,7 @@ select {
 
 .status-badge--found,
 .status-badge--resolved,
+.status-badge--approved,
 .status-badge--completed {
     color: #2f765c;
     background: #eaf5ee;

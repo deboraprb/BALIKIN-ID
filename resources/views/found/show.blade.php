@@ -19,6 +19,12 @@
 
         <h1>{{ $item->title }}</h1>
 
+        @if ($item->photo)
+            <div style="margin: 16px 0; border-radius: 12px; overflow: hidden;">
+                <img src="{{ asset('storage/' . $item->photo) }}" alt="{{ $item->title }}" style="display: block; width: 100%; max-height: 360px; object-fit: cover;">
+            </div>
+        @endif
+
         <div class="lost-detail-meta">
             <div class="lost-detail-meta__item">
                 <span class="lost-detail-meta__label">Kategori</span>
@@ -41,6 +47,8 @@
         <div class="lost-detail-notice">
             <strong>Perlindungan Privasi:</strong> Detail titik lokasi spesifik dan ciri khusus kepemilikan disimpan secara rahasia oleh sistem dan hanya diperiksa saat proses verifikasi klaim.
         </div>
+
+        <x-report-claim-section :report="$item" :existing-claim="$userClaim ?? null" />
 
         <div class="lost-form-actions mt-4">
             <a class="lost-button lost-button--light" href="{{ route('found.index') }}">← Kembali ke Daftar</a>

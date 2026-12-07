@@ -429,6 +429,47 @@
     line-height: 1.6;
 }
 
+.lost-claim-panel {
+    margin-top: 24px;
+    padding: 22px;
+    border: 1px solid #ffe18a;
+    border-radius: 18px;
+    background: #fffdf5;
+}
+
+.lost-claim-panel__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.lost-claim-panel h2 {
+    margin: 8px 0 0;
+    color: #17243b;
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.lost-claim-status-box {
+    padding: 16px;
+    border: 1px solid #e4decb;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.lost-claim-status-box__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
 @media (max-width: 575.98px) {
     .lost-detail-card {
         padding: 21px 16px;

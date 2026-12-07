@@ -8,9 +8,14 @@
             <h1 class="h3 fw-bold mb-1">Dasbor Admin</h1>
             <p class="text-muted mb-0">Ringkasan laporan barang, pengguna, dan aktivitas sistem BALIKIN.ID.</p>
         </div>
-        <a href="{{ route('admin.reports.index') }}" class="btn balikin-btn balikin-btn--primary">
-            Kelola Laporan
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ route('admin.claims.index') }}" class="btn btn-outline-dark rounded-pill px-4">
+                Verifikasi Klaim ({{ $stats['pending_claims'] }})
+            </a>
+            <a href="{{ route('admin.reports.index') }}" class="btn balikin-btn balikin-btn--primary">
+                Kelola Laporan
+            </a>
+        </div>
     </div>
 
     <div class="row g-3 mb-4">
