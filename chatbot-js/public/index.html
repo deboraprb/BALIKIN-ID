@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website dengan Chatbot JS</title>
+  <style>
+    #chatbot-container { position: fixed; bottom: 20px; right: 20px; font-family: Arial, sans-serif; z-index: 9999; }
+    #chatbot-toggle { background: #2563eb; color: white; border: none; padding: 12px 20px; border-radius: 50px; cursor: pointer; font-size: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    #chatbot-box { width: 340px; height: 450px; background: white; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; }
+    #chatbot-header { background: #2563eb; color: white; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+    #chatbot-messages { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
+    .msg { padding: 10px 14px; border-radius: 12px; max-width: 80%; font-size: 14px; line-height: 1.4; white-space: pre-wrap; word-wrap: break-word; }
+    .msg.bot { background: #e2e8f0; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 2px; }
+    .msg.user { background: #2563eb; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+    #chatbot-input-area { display: flex; border-top: 1px solid #e2e8f0; padding: 10px; background: white; }
+    #chatbot-input { flex: 1; border: 1px solid #cbd5e1; border-radius: 20px; padding: 8px 14px; outline: none; font-size: 14px; }
+    #chatbot-send-btn { background: #2563eb; color: white; border: none; border-radius: 20px; padding: 8px 16px; margin-left: 8px; cursor: pointer; font-weight: bold; }
+    #chatbot-send-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+  <h1>Website Saya</h1>
+  <p>Klik tombol chat di pojok kanan bawah untuk mencoba chatbot.</p>
+
+  <div id="chatbot-container">
+    <button id="chatbot-toggle" onclick="toggleChat()">💬 Tanya AI</button>
+    <div id="chatbot-box">
+      <div id="chatbot-header">
+        <span>Asisten Virtual</span>
+        <button onclick="toggleChat()" style="background:none;border:none;color:white;cursor:pointer;font-size:16px;">✖</button>
+      </div>
+      <div id="chatbot-messages">
+        <div class="msg bot">Halo! Ada yang bisa saya bantu hari ini?</div>
+      </div>
+      <div id="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Ketik pertanyaan..." onkeypress="handleKeyPress(event)">
+        <button id="chatbot-send-btn" onclick="sendMessage()">Kirim</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let previousInteractionId = null;
+
+    function toggleChat() {
+      const box = document.getElementById("chatbot-box");
+      const toggle = document.getElementById("chatbot-toggle");
+      const isHidden = box.style.display === "none" || box.style.display === "";
+      box.style.display = isHidden ? "flex" : "none";
+      toggle.style.display = isHidden ? "none" : "block";
+    }
+
+    function handleKeyPress(e) {
+      if (e.key === "Enter") sendMessage();
+    }
+
+    function addMessage(text, sender) {
+      const messagesDiv = document.getElementById("chatbot-messages");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "msg " + sender;
+      msgDiv.textContent = text;
+      messagesDiv.appendChild(msgDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      return msgDiv;
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("chatbot-input");
+      const sendBtn = document.getElementById("chatbot-send-btn");
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage(text, "user");
+      input.value = "";
+      input.disabled = true;
+      sendBtn.disabled = true;
+
+      const loadingBubble = addMessage("Sedang mengetik...", "bot");
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            previousInteractionId: previousInteractionId
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          loadingBubble.textContent = data.reply;
+          previousInteractionId = data.interactionId;
+        } else {
+          loadingBubble.textContent = data.error || "Terjadi kesalahan.";
+        }
+      } catch (err) {
+        loadingBubble.textContent = "Gagal terhubung ke server.";
+      } finally {
+        input.disabled = false;
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    }
+  </script>
+
+</body>
+</html>
