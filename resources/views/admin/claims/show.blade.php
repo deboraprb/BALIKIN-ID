@@ -186,6 +186,20 @@
                         <dt class="col-sm-5 text-muted">Catatan Admin</dt>
                         <dd class="col-sm-7 mb-0">{{ $claim->review_notes ?: '-' }}</dd>
                     </dl>
+
+                    @if ($claimStatusValue === 'approved')
+                        <hr class="my-3">
+                        <p class="small text-muted mb-3">
+                            Setelah proses pengembalian dan serah terima barang selesai dilakukan antara pelapor dan pengklaim, tandai status klaim menjadi <strong>Selesai (Completed)</strong>.
+                        </p>
+                        <form method="POST" action="{{ route('admin.claims.complete', $claim) }}" onsubmit="return confirm('Konfirmasi barang sudah diterima pemilik dan ubah status menjadi Selesai (Completed)?');">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" class="btn btn-primary rounded-pill w-100 fw-semibold">
+                                Tandai Barang Dikembalikan (Completed)
+                            </button>
+                        </form>
+                    @endif
                 @endif
             </div>
         </div>

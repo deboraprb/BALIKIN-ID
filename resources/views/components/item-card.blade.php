@@ -7,27 +7,37 @@
     'image' => null,
     'alt' => '',
     'description' => null,
+    'href' => null,
 ])
 
 <article class="item-card h-100">
     <div class="item-card__image-wrap">
-        @if ($image)
-            <img class="item-card__image" src="{{ $image }}" alt="{{ $alt ?: $title }}" loading="lazy">
+        @if ($href)
+            <a href="{{ $href }}" class="d-block w-100 h-100" aria-label="Lihat detail {{ $title }}">
+                @if ($image)
+                    <img class="item-card__image" src="{{ $image }}" alt="{{ $alt ?: $title }}" loading="lazy">
+                @else
+                    <div class="item-card__placeholder" role="img" aria-label="{{ $alt ?: $title }}"></div>
+                @endif
+            </a>
         @else
-            <div class="item-card__placeholder" role="img" aria-label="{{ $alt ?: $title }}"></div>
+            @if ($image)
+                <img class="item-card__image" src="{{ $image }}" alt="{{ $alt ?: $title }}" loading="lazy">
+            @else
+                <div class="item-card__placeholder" role="img" aria-label="{{ $alt ?: $title }}"></div>
+            @endif
         @endif
         <div class="item-card__status">
             <x-status-badge :status="$status" />
         </div>
-        <button class="item-card__save" type="button" data-save-toggle data-item-label="{{ $title }}" aria-label="Simpan {{ $title }}" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M20.4 8.8c0 4.1-8.4 10-8.4 10s-8.4-5.9-8.4-10A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8.4 2.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-            </svg>
-        </button>
     </div>
     <div class="item-card__body">
         <p class="item-card__category">{{ $category }}</p>
-        <h3>{{ $title }}</h3>
+        @if ($href)
+            <h3><a href="{{ $href }}">{{ $title }}</a></h3>
+        @else
+            <h3>{{ $title }}</h3>
+        @endif
         @if ($description)
             <p class="item-card__description">{{ $description }}</p>
         @endif

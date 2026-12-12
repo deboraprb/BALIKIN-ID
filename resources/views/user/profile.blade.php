@@ -22,6 +22,13 @@
                         @method('PUT')
 
                         <x-form-input name="name" label="Nama Lengkap" :value="$user->name" required />
+                        <x-form-input
+                            name="username"
+                            label="Username"
+                            :value="$user->username"
+                            placeholder="Contoh: nama_pengguna"
+                            help="Opsional. Dapat digunakan sebagai pengganti email saat masuk."
+                        />
                         <x-form-input name="email" label="Alamat Email" type="email" :value="$user->email" required />
                         <x-form-input name="phone" label="Nomor Telepon / WhatsApp" :value="$user->phone" />
 

@@ -22,6 +22,8 @@
         'expired' => 'Kedaluwarsa',
         'active' => 'Aktif',
         'suspended' => 'Dinonaktifkan',
+        'open' => 'Perlu Tinjauan',
+        'dismissed' => 'Diabaikan (Aman)',
     ];
     $statusLabel = $label ?? ($statusLabels[$statusKey] ?? ucfirst(str_replace('_', ' ', $statusKey)));
 @endphp

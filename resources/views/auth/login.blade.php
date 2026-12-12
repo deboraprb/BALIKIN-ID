@@ -21,11 +21,11 @@
                         @csrf
 
                         <x-form-input
-                            name="email"
-                            label="Alamat Email"
-                            type="email"
-                            placeholder="nama@email.com"
-                            autocomplete="email"
+                            name="login"
+                            label="Email atau Username"
+                            type="text"
+                            placeholder="nama@email.com atau username"
+                            autocomplete="username"
                             required
                         />
 

@@ -64,4 +64,40 @@ class AuthFlowTest extends TestCase
 
         $response->assertRedirect('/admin/dashboard');
     }
+
+    public function test_user_can_register_and_login_using_username_or_email(): void
+    {
+        $registerResponse = $this->post(route('register'), [
+            'name' => 'Budi Santoso',
+            'username' => 'Budi_Santoso',
+            'email' => 'budi@example.com',
+            'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
+        ]);
+
+        $registerResponse->assertRedirectToRoute('user.dashboard');
+        $this->assertDatabaseHas('users', [
+            'email' => 'budi@example.com',
+            'username' => 'budi_santoso',
+        ]);
+
+        $this->post(route('logout'))->assertRedirect('/');
+        $this->assertGuest();
+
+        // Login with username (case-insensitive)
+        $this->post(route('login'), [
+            'login' => 'Budi_Santoso',
+            'password' => 'rahasia123',
+        ])->assertRedirectToRoute('user.dashboard');
+        $this->assertAuthenticated();
+
+        $this->post(route('logout'));
+
+        // Login with email via login field
+        $this->post(route('login'), [
+            'login' => 'budi@example.com',
+            'password' => 'rahasia123',
+        ])->assertRedirectToRoute('user.dashboard');
+        $this->assertAuthenticated();
+    }
 }

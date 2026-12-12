@@ -73,19 +73,23 @@
             </div>
         </div>
 
-        <div class="lost-field">
-            <label for="waktu-kehilangan">Waktu Kehilangan</label>
-            <input
-                class="lost-control"
-                id="waktu-kehilangan"
-                type="datetime-local"
-                name="event_at"
-                value="{{ old('event_at') }}"
-            >
-            <span class="lost-field__hint">Boleh dikosongkan jika waktunya tidak diketahui.</span>
-            @error('event_at')
-                <span class="lost-field__error">{{ $message }}</span>
-            @enderror
+        <div class="lost-field-grid">
+            <div class="lost-field">
+                <label for="waktu-kehilangan">Waktu Kehilangan</label>
+                <input
+                    class="lost-control"
+                    id="waktu-kehilangan"
+                    type="datetime-local"
+                    name="event_at"
+                    value="{{ old('event_at') }}"
+                >
+                <span class="lost-field__hint">Boleh dikosongkan jika waktunya tidak diketahui.</span>
+                @error('event_at')
+                    <span class="lost-field__error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <x-report-color-field />
         </div>
 
         <div class="lost-field">
@@ -99,6 +103,22 @@
                 required
             >{{ old('description') }}</textarea>
             @error('description')
+                <span class="lost-field__error">{{ $message }}</span>
+            @enderror
+        </div>
+
+        <div class="lost-field">
+            <label for="informasi-tambahan">Informasi Tambahan</label>
+            <textarea
+                class="lost-control lost-control--textarea"
+                id="informasi-tambahan"
+                name="additional_info"
+                rows="2"
+                maxlength="1000"
+                placeholder="Contoh: ada stiker di bagian belakang, barang terakhir terlihat setelah kuliah sore"
+            >{{ old('additional_info') }}</textarea>
+            <span class="lost-field__hint">Opsional. Informasi ini akan tampil di detail laporan.</span>
+            @error('additional_info')
                 <span class="lost-field__error">{{ $message }}</span>
             @enderror
         </div>

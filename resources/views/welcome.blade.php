@@ -108,66 +108,45 @@
                 <a class="text-link" href="{{ route('found.index') }}">Lihat barang temuan <span aria-hidden="true">↗</span></a>
             </div>
 
-            <x-search-bar />
+            <x-search-bar :action="route('search.index')" />
 
             <div class="browse-filters" aria-label="Filter laporan barang">
-                <button class="filter-chip filter-chip--active" type="button" aria-pressed="true">Semua barang</button>
-                <button class="filter-chip" type="button" aria-pressed="false">Hilang</button>
-                <button class="filter-chip" type="button" aria-pressed="false">Ditemukan</button>
+                <a class="filter-chip {{ $selectedType === null ? 'filter-chip--active' : '' }}" href="{{ route('home') }}#browse" aria-current="{{ $selectedType === null ? 'true' : 'false' }}">Semua barang</a>
+                <a class="filter-chip {{ $selectedType === 'LOST' ? 'filter-chip--active' : '' }}" href="{{ route('home', ['type' => 'lost']) }}#browse" aria-current="{{ $selectedType === 'LOST' ? 'true' : 'false' }}">Hilang</a>
+                <a class="filter-chip {{ $selectedType === 'FOUND' ? 'filter-chip--active' : '' }}" href="{{ route('home', ['type' => 'found']) }}#browse" aria-current="{{ $selectedType === 'FOUND' ? 'true' : 'false' }}">Ditemukan</a>
                 <span class="filter-divider" aria-hidden="true"></span>
                 <span class="filter-caption">Menampilkan beberapa laporan terbaru</span>
+                <a class="text-link ms-auto" href="{{ route('search.index', array_filter(['type' => $selectedType ? strtolower($selectedType) : null])) }}">Pencarian lengkap <span aria-hidden="true">↗</span></a>
             </div>
 
-            <div class="row g-4">
-                <div class="col-sm-6 col-xl-3">
-                    <x-item-card
-                        title="Tas punggung biru"
-                        category="Tas & ransel"
-                        location="Taman Utara"
-                        date="Hari ini, 09.40 WIB"
-                        status="found"
-                        image="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-                        alt="Tas punggung biru di atas latar belakang netral"
-                        description="Ditemukan di dekat pintu masuk taman."
-                    />
+            @if ($latestReports->isEmpty())
+                <div class="lost-empty-state" role="status" style="border: 1px dashed #ffc94a; border-radius: 22px; padding: 32px; text-align: center; background: #fff;">
+                    <p class="mb-1 fw-semibold">Belum ada laporan barang yang sesuai.</p>
+                    <p class="mb-0 text-muted small">Jadilah yang pertama membuat laporan agar komunitas dapat membantu.</p>
                 </div>
-                <div class="col-sm-6 col-xl-3">
-                    <x-item-card
-                        title="Headphone nirkabel"
-                        category="Elektronik"
-                        location="Kafe Tepi Sungai"
-                        date="Kemarin"
-                        status="lost"
-                        image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-                        alt="Headphone nirkabel di atas permukaan hangat yang netral"
-                        description="Barang kesayangan, terakhir terlihat setelah makan siang."
-                    />
+            @else
+                <div class="row g-4">
+                    @foreach ($latestReports as $latestReport)
+                        @php
+                            $isFoundReport = $latestReport->type === \App\Enums\ReportType::FOUND;
+                            $eventTime = $latestReport->event_at ?? $latestReport->published_at ?? $latestReport->created_at;
+                        @endphp
+                        <div class="col-sm-6 col-xl-3">
+                            <x-item-card
+                                :title="$latestReport->title"
+                                :category="$latestReport->category?->name ?? 'Lainnya'"
+                                :location="$latestReport->location_area"
+                                :date="$eventTime->translatedFormat('d M Y')"
+                                :status="$isFoundReport ? 'found' : 'lost'"
+                                :image="$latestReport->photo ? asset('storage/'.$latestReport->photo) : null"
+                                :alt="$latestReport->title"
+                                :description="\Illuminate\Support\Str::limit($latestReport->description, 90)"
+                                :href="$isFoundReport ? route('found.show', $latestReport->id) : route('lost.show', $latestReport->id)"
+                            />
+                        </div>
+                    @endforeach
                 </div>
-                <div class="col-sm-6 col-xl-3">
-                    <x-item-card
-                        title="Jam tangan harian"
-                        category="Aksesori"
-                        location="Perpustakaan Kota"
-                        date="Kemarin"
-                        status="found"
-                        image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-                        alt="Jam tangan minimalis difoto di atas latar belakang terang"
-                        description="Diserahkan ke meja informasi depan."
-                    />
-                </div>
-                <div class="col-sm-6 col-xl-3">
-                    <x-item-card
-                        title="Tas jinjing kanvas"
-                        category="Tas & ransel"
-                        location="Jalan Cempaka"
-                        date="Senin"
-                        status="lost"
-                        image="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-                        alt="Tas kanvas dengan sebuah buku catatan"
-                        description="Tas jinjing kecil berisi barang penting untuk hari yang padat."
-                    />
-                </div>
-            </div>
+            @endif
         </div>
     </section>
 
@@ -192,52 +171,6 @@
                     <span class="kindness-illustration__spark kindness-illustration__spark--a">✦</span>
                     <span class="kindness-illustration__spark kindness-illustration__spark--b">✦</span>
                     <span class="kindness-illustration__ground"></span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="component-preview section-space">
-        <div class="container">
-            <div class="browse-heading">
-                <div>
-                    <p class="eyebrow">SISTEM DESAIN BALIKIN</p>
-                    <h2>Hangat secara alami. Jelas dalam rancangan.</h2>
-                    <p class="section-copy">Kumpulan komponen ramah dan mudah diakses yang digunakan di setiap halaman.</p>
-                </div>
-            </div>
-
-            <div class="component-sample">
-                <div class="component-sample__group">
-                    <span class="component-label">TOMBOL</span>
-                    <div class="d-flex flex-wrap gap-2">
-                        <x-primary-button>Aksi utama <span aria-hidden="true">↗</span></x-primary-button>
-                        <x-secondary-button>Aksi sekunder</x-secondary-button>
-                    </div>
-                </div>
-                <div class="component-sample__group">
-                    <span class="component-label">STATUS</span>
-                    <div class="d-flex flex-wrap gap-2">
-                        <x-status-badge status="lost" />
-                        <x-status-badge status="found" />
-                        <x-status-badge status="proposed" />
-                        <x-status-badge status="resolved" />
-                    </div>
-                </div>
-                <div class="component-sample__group component-sample__group--input">
-                    <span class="component-label">INPUT FORMULIR</span>
-                    <x-form-input
-                        name="design_search"
-                        label="Label kecil yang membantu"
-                        placeholder="Ketik sesuatu di sini"
-                        help="Label yang jelas membuat setiap langkah berikutnya terasa lebih mudah."
-                    />
-                </div>
-                <div class="component-sample__group component-sample__group--modal">
-                    <span class="component-label">KOTAK DIALOG</span>
-                    <x-secondary-button data-bs-toggle="modal" data-bs-target="#reportModal">
-                        Pratinjau kotak dialog laporan
-                    </x-secondary-button>
                 </div>
             </div>
         </div>

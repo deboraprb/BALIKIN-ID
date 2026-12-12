@@ -65,6 +65,13 @@ class ActivityLog extends Model
             'admin.category.toggled' => 'Mengubah status aktif kategori',
             'admin.claim.approved' => 'Menyetujui klaim barang',
             'admin.claim.rejected' => 'Menolak klaim barang',
+            'admin.claim.completed' => 'Mengonfirmasi serah terima barang selesai',
+            'claim.completed' => 'Mengonfirmasi barang telah diterima (Selesai)',
+            'admin.flag.resolved' => 'Menindak laporan mencurigakan',
+            'admin.flag.dismissed' => 'Menandai laporan mencurigakan sebagai aman',
+            'admin.match.scanned' => 'Menjalankan pemindaian otomatis SmartMatch',
+            'admin.match.accepted' => 'Mengonfirmasi kecocokan SmartMatch',
+            'admin.match.rejected' => 'Menolak kecocokan SmartMatch',
             default => ucfirst(str_replace(['.', '_'], ' ', $this->action)),
         };
     }
@@ -100,6 +107,8 @@ class ActivityLog extends Model
             'pending' => 'Menunggu Verifikasi',
             'approved' => 'Disetujui',
             'completed' => 'Selesai',
+            'open' => 'Perlu Tinjauan',
+            'dismissed' => 'Diabaikan',
             default => $key,
         };
     }

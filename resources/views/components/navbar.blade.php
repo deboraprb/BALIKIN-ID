@@ -8,7 +8,7 @@
 
         <div class="collapse navbar-collapse" id="balikinNavigation">
             <ul class="navbar-nav mx-auto">
-                <li class="nav-item"><a class="nav-link" href="{{ url('/#browse') }}">Jelajahi barang</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('search.index') }}">Jelajahi barang</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('lost.index') }}">Barang Hilang</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('found.index') }}">Barang Temuan</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('/#how-it-works') }}">Cara kerja</a></li>

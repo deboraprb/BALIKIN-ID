@@ -9,6 +9,7 @@
 
         @fonts
         @vite(['resources/css/app.css', 'resources/css/lost-items.css', 'resources/js/app.js'])
+        @stack('styles')
     </head>
     <body class="lost-page">
         <a class="lost-skip-link" href="#konten-utama">Lewati ke konten utama</a>
@@ -18,6 +19,15 @@
                 <x-brand-logo />
                 <div class="lost-header__action">
                     @yield('header-action')
+                    @auth
+                        <x-notification-dropdown id="lostPageNotifications" />
+                        @if (auth()->user()->role === \App\Enums\UserRole::ADMIN)
+                            <a class="lost-text-link" href="{{ route('admin.dashboard') }}">Panel Admin</a>
+                        @endif
+                        <a class="lost-text-link" href="{{ route('user.dashboard') }}">Dasbor</a>
+                    @else
+                        <a class="lost-text-link" href="{{ route('login') }}">Masuk</a>
+                    @endauth
                 </div>
             </div>
         </header>

@@ -50,6 +50,12 @@
                 <button type="submit" class="btn btn-dark w-100 rounded-3">Terapkan Filter</button>
                 <a href="{{ route('admin.reports.index') }}" class="btn btn-outline-secondary rounded-3">Atur Ulang</a>
             </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="filter-flagged" name="flagged" value="1" @checked(request()->boolean('flagged'))>
+                    <label class="form-check-label small" for="filter-flagged">Hanya tampilkan laporan yang ditandai mencurigakan</label>
+                </div>
+            </div>
         </form>
     </div>
 
@@ -71,7 +77,12 @@
                 <tbody>
                     @forelse ($reports as $report)
                         <tr>
-                            <td class="fw-semibold">{{ $report->title }}</td>
+                            <td class="fw-semibold">
+                                {{ $report->title }}
+                                @if (($report->open_flags_count ?? 0) > 0)
+                                    <span class="badge rounded-pill text-bg-danger ms-1">{{ $report->open_flags_count }} mencurigakan</span>
+                                @endif
+                            </td>
                             <td>{{ strtolower($report->type?->value ?? $report->type) === 'found' ? 'Barang Temuan' : 'Barang Hilang' }}</td>
                             <td>{{ $report->category?->name ?? '-' }}</td>
                             <td>{{ $report->location_area }}</td>
@@ -79,9 +90,19 @@
                             <td><x-status-badge :status="$report->status ?? 'draft'" /></td>
                             <td class="text-muted small">{{ $report->created_at->translatedFormat('d M Y') }}</td>
                             <td class="text-end">
-                                <a href="{{ route('admin.reports.show', $report) }}" class="btn btn-sm btn-outline-dark rounded-pill px-3">
-                                    Lihat Detail
-                                </a>
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                    @if ($report->status === \App\Enums\ReportStatus::DRAFT)
+                                        <form method="POST" action="{{ route('admin.reports.updateStatus', $report) }}">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="hidden" name="status" value="published">
+                                            <button type="submit" class="btn btn-sm btn-success rounded-pill px-3">Publikasikan</button>
+                                        </form>
+                                    @endif
+                                    <a href="{{ route('admin.reports.show', $report) }}" class="btn btn-sm btn-outline-dark rounded-pill px-3">
+                                        Lihat Detail
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty

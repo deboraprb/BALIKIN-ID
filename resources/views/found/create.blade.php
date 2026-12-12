@@ -73,19 +73,23 @@
             </div>
         </div>
 
-        <div class="lost-field">
-            <label for="waktu-ditemukan">Waktu Ditemukan</label>
-            <input
-                class="lost-control"
-                id="waktu-ditemukan"
-                type="datetime-local"
-                name="event_at"
-                value="{{ old('event_at') }}"
-            >
-            <span class="lost-field__hint">Boleh dikosongkan jika waktunya tidak diketahui.</span>
-            @error('event_at')
-                <span class="lost-field__error">{{ $message }}</span>
-            @enderror
+        <div class="lost-field-grid">
+            <div class="lost-field">
+                <label for="waktu-ditemukan">Waktu Ditemukan</label>
+                <input
+                    class="lost-control"
+                    id="waktu-ditemukan"
+                    type="datetime-local"
+                    name="event_at"
+                    value="{{ old('event_at') }}"
+                >
+                <span class="lost-field__hint">Boleh dikosongkan jika waktunya tidak diketahui.</span>
+                @error('event_at')
+                    <span class="lost-field__error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <x-report-color-field />
         </div>
 
         <div class="lost-field">

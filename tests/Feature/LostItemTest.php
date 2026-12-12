@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ReportStatus;
 use App\Models\Category;
 use App\Models\Report;
 use App\Models\User;
@@ -16,7 +17,8 @@ class LostItemTest extends TestCase
 
     public function test_lost_report_form_prefills_the_item_from_the_share_modal(): void
     {
-        $response = $this->get(route('lost.create', ['title' => 'Blue backpack']));
+        $user = User::factory()->create();
+        $response = $this->actingAs($user)->get(route('lost.create', ['title' => 'Blue backpack']));
 
         $response->assertOk();
         $response->assertSee('value="Blue backpack"', false);
@@ -50,7 +52,7 @@ class LostItemTest extends TestCase
         ]);
 
         $response->assertRedirectToRoute('lost.index');
-        $response->assertSessionHas('success', 'Laporan barang hilang berhasil disimpan.');
+        $response->assertSessionHas('success', 'Laporan barang hilang berhasil dikirim dan sedang menunggu verifikasi admin.');
 
         $report = Report::query()->where('title', 'Blue backpack')->firstOrFail();
         $this->assertDatabaseHas('reports', [
@@ -58,13 +60,18 @@ class LostItemTest extends TestCase
             'category_id' => $category->id,
             'type' => 'LOST',
             'title' => 'Blue backpack',
-            'status' => 'published',
+            'status' => 'draft',
             'location_area' => 'Library',
             'photo' => $report->photo,
             'latitude' => '-6.2',
             'longitude' => '106.8',
         ]);
         Storage::disk('public')->assertExists($report->photo);
+
+        // Publish report (simulating admin verification) before public index/detail checks
+        $report->status = ReportStatus::PUBLISHED;
+        $report->published_at = now();
+        $report->save();
 
         $indexResponse = $this->get(route('lost.index'));
         $indexResponse->assertSee('storage/'.$report->photo, false);

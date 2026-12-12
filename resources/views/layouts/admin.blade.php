@@ -48,6 +48,28 @@
                         <span class="badge rounded-pill text-bg-dark">{{ $pendingClaimsBadge }}</span>
                     @endif
                 </a>
+                <a class="admin-nav-link {{ request()->routeIs('admin.matches.*') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.matches.index') }}">
+                    <span>SmartMatch</span>
+                    @php
+                        $proposedMatchesBadge = \Illuminate\Support\Facades\Schema::hasTable('matches')
+                            ? \App\Models\ReportMatch::query()->where('status', \App\Enums\MatchStatus::PROPOSED->value)->count()
+                            : 0;
+                    @endphp
+                    @if ($proposedMatchesBadge > 0)
+                        <span class="badge rounded-pill text-bg-dark">{{ $proposedMatchesBadge }}</span>
+                    @endif
+                </a>
+                <a class="admin-nav-link {{ request()->routeIs('admin.flags.*') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.flags.index') }}">
+                    <span>Laporan Mencurigakan</span>
+                    @php
+                        $openFlagsBadge = \Illuminate\Support\Facades\Schema::hasTable('report_flags')
+                            ? \App\Models\ReportFlag::query()->where('status', \App\Enums\ReportFlagStatus::OPEN->value)->count()
+                            : 0;
+                    @endphp
+                    @if ($openFlagsBadge > 0)
+                        <span class="badge rounded-pill text-bg-danger">{{ $openFlagsBadge }}</span>
+                    @endif
+                </a>
                 <a class="admin-nav-link {{ request()->routeIs('admin.users.*') ? 'admin-nav-link--active' : '' }}" href="{{ route('admin.users.index') }}">
                     Manajemen Pengguna
                 </a>

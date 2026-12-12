@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\ReportFlagStatus;
 use App\Enums\ReportStatus;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Category;
 use App\Models\Report;
+use App\Notifications\ReportStatusNotification;
+use App\Services\SmartMatchService;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -22,6 +25,9 @@ class AdminReportController extends Controller
 
         $reports = Report::query()
             ->with(['category', 'user'])
+            ->withCount(['flags as open_flags_count' => function ($query): void {
+                $query->where('status', ReportFlagStatus::OPEN->value);
+            }])
             ->when($request->filled('type'), function ($query) use ($request) {
                 $query->whereRaw('LOWER(type) = ?', [strtolower($request->string('type')->toString())]);
             })
@@ -30,6 +36,11 @@ class AdminReportController extends Controller
             })
             ->when($request->filled('category'), function ($query) use ($request) {
                 $query->where('category_id', $request->integer('category'));
+            })
+            ->when($request->boolean('flagged'), function ($query): void {
+                $query->whereHas('flags', function ($flagQuery): void {
+                    $flagQuery->where('status', ReportFlagStatus::OPEN->value);
+                });
             })
             ->when($request->filled('q'), function ($query) use ($request) {
                 $keyword = '%'.$request->string('q')->toString().'%';
@@ -47,9 +58,16 @@ class AdminReportController extends Controller
 
     public function show(Report $report): View
     {
-        $report->load(['category', 'user', 'claims' => function ($query) {
-            $query->with(['claimant', 'reviewer'])->latest();
-        }]);
+        $report->load([
+            'category',
+            'user',
+            'claims' => function ($query) {
+                $query->with(['claimant', 'reviewer'])->latest();
+            },
+            'flags' => function ($query) {
+                $query->with(['reporter', 'reviewer'])->latest();
+            },
+        ]);
 
         $rawPrivate = DB::table('reports')
             ->where('id', $report->id)
@@ -85,7 +103,7 @@ class AdminReportController extends Controller
         ));
     }
 
-    public function updateStatus(Request $request, Report $report): RedirectResponse
+    public function updateStatus(Request $request, Report $report, SmartMatchService $smartMatch): RedirectResponse
     {
         $allowedStatuses = array_map(fn (ReportStatus $status) => $status->value, ReportStatus::cases());
 
@@ -108,12 +126,29 @@ class AdminReportController extends Controller
             'to' => $newStatus,
         ]);
 
+        if (
+            $oldStatus !== $newStatus
+            && in_array($newStatus, [ReportStatus::PUBLISHED->value, ReportStatus::REJECTED->value], true)
+        ) {
+            $report->loadMissing('user');
+            if ($report->user) {
+                $report->user->notify(new ReportStatusNotification($report, ReportStatus::from($newStatus)));
+            }
+        }
+
+        if ($newStatus === ReportStatus::PUBLISHED->value) {
+            $smartMatch->matchForReport($report);
+        } elseif (in_array($newStatus, [ReportStatus::RESOLVED->value, ReportStatus::CLOSED->value, ReportStatus::REJECTED->value], true)) {
+            $smartMatch->expireForReport($report);
+        }
+
         return back()->with('success', 'Status laporan berhasil diperbarui.');
     }
 
-    public function destroy(Request $request, Report $report): RedirectResponse
+    public function destroy(Request $request, Report $report, SmartMatchService $smartMatch): RedirectResponse
     {
         $title = $report->title;
+        $smartMatch->expireForReport($report);
         $report->delete();
 
         ActivityLog::record($request->user(), 'admin.report.archived', $report, [

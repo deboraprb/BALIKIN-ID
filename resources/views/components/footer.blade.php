@@ -9,7 +9,9 @@
             <div class="footer-links">
                 <div>
                     <h2>Jelajahi</h2>
-                    <a href="{{ url('/#browse') }}">Jelajahi barang</a>
+                    <a href="{{ route('search.index') }}">Jelajahi barang</a>
+                    <a href="{{ route('lost.index') }}">Barang hilang</a>
+                    <a href="{{ route('found.index') }}">Barang temuan</a>
                     <a href="{{ url('/#how-it-works') }}">Cara kerja</a>
                 </div>
                 <div>

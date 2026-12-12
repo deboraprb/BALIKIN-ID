@@ -50,6 +50,6 @@
             </div>
         @endforelse
 
-        <a class="notification-panel__all" href="{{ route('user.dashboard') }}">Lihat semua di dasbor</a>
+        <a class="notification-panel__all" href="{{ route('user.notifications.index') }}">Lihat semua notifikasi</a>
     </div>
 </div>

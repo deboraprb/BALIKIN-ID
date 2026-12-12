@@ -1,6 +1,7 @@
 @props([
     'report',
     'existingClaim' => null,
+    'handoverClaim' => null,
 ])
 
 @php
@@ -8,8 +9,16 @@
         ? $report->type
         : \App\Enums\ReportType::tryFrom(strtoupper((string) $report->type))) === \App\Enums\ReportType::FOUND;
 
+    $isDraft = $report->status === \App\Enums\ReportStatus::DRAFT;
     $isResolved = $report->status === \App\Enums\ReportStatus::RESOLVED;
     $isOwner = auth()->check() && (int) auth()->id() === (int) $report->user_id;
+
+    $handoverStatus = $handoverClaim?->status instanceof \BackedEnum
+        ? $handoverClaim->status->value
+        : (string) ($handoverClaim?->status ?? '');
+    $counterpart = $handoverClaim
+        ? ($isOwner ? $handoverClaim->claimant : $handoverClaim->report?->user)
+        : null;
 
     $claimStatusValue = $existingClaim?->status instanceof \BackedEnum
         ? $existingClaim->status->value
@@ -50,7 +59,7 @@
             <h2 id="judul-klaim">{{ $panelTitle }}</h2>
         </div>
 
-        @if (! $isResolved && auth()->check() && ! $isOwner && ! $hasBlockingClaim)
+        @if (! $isDraft && ! $isResolved && auth()->check() && ! $isOwner && ! $hasBlockingClaim)
             <button
                 type="button"
                 class="lost-button lost-button--primary"
@@ -63,7 +72,45 @@
         @endif
     </div>
 
-    @if ($isResolved)
+    @if ($isDraft)
+        <div class="lost-detail-notice mb-0">
+            <strong>Menunggu Verifikasi Admin:</strong> Laporan ini belum tampil di daftar publik. Pengajuan klaim akan dibuka setelah admin memverifikasi dan mempublikasikan laporan ini.
+        </div>
+    @elseif ($handoverClaim)
+        <div class="lost-claim-status-box">
+            <div class="lost-claim-status-box__top">
+                <strong>Koordinasi Serah Terima Barang</strong>
+                <x-status-badge :status="$handoverClaim->status" />
+            </div>
+
+            <p class="lost-page-intro mt-2 mb-2">
+                @if ($handoverStatus === 'completed')
+                    Serah terima barang telah dikonfirmasi selesai (Completed). Terima kasih telah menggunakan Balikin.ID.
+                @else
+                    Klaim telah disetujui oleh admin. Silakan hubungi pihak terkait di bawah ini untuk proses pengembalian barang, lalu konfirmasi setelah barang diterima.
+                @endif
+            </p>
+
+            @if ($counterpart)
+                <div class="lost-detail-notice mb-3">
+                    <strong>Kontak {{ $isOwner ? 'Pengklaim' : 'Pembuat Laporan' }}:</strong><br>
+                    Nama: {{ $counterpart->name }}<br>
+                    Email: {{ $counterpart->email }}<br>
+                    Telepon / WhatsApp: {{ $counterpart->phone ?: 'Tidak dicantumkan' }}
+                </div>
+            @endif
+
+            @if ($handoverStatus === 'approved')
+                <form method="POST" action="{{ route('claims.complete', $handoverClaim) }}" onsubmit="return confirm('Konfirmasi bahwa barang telah diterima dan serah terima selesai?');">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="lost-button lost-button--primary">
+                        Konfirmasi Barang Sudah Diterima (Selesai)
+                    </button>
+                </form>
+            @endif
+        </div>
+    @elseif ($isResolved)
         <div class="lost-alert lost-alert--success mb-0" role="status">
             <strong>Laporan Selesai:</strong> Barang pada laporan ini telah berhasil diklaim dan dinyatakan selesai melalui verifikasi admin.
         </div>

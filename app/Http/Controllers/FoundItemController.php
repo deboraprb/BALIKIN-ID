@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Enums\ClaimStatus;
+use App\Enums\MatchStatus;
+use App\Enums\ReportFlagStatus;
 use App\Enums\ReportStatus;
 use App\Enums\ReportType;
 use App\Models\Claim;
 use App\Models\Report;
+use App\Models\ReportFlag;
+use App\Models\ReportMatch;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -22,35 +26,11 @@ class FoundItemController extends Controller
             ->orderBy('name')
             ->get();
 
-        $query = DB::table('reports')
-            ->leftJoin('categories', 'reports.category_id', '=', 'categories.id')
-            ->whereRaw('LOWER(reports.type) = ?', ['found'])
-            ->where('reports.status', ReportStatus::PUBLISHED->value)
-            ->whereNull('reports.deleted_at');
-
-        if ($request->filled('category')) {
-            $query->where('reports.category_id', $request->category);
-        }
-
-        if ($request->filled('location')) {
-            $query->where('reports.location_area', 'like', '%'.$request->location.'%');
-        }
-
-        $items = $query
-            ->select(
-                'reports.id',
-                'reports.title',
-                'reports.description',
-                'reports.photo',
-                'reports.latitude',
-                'reports.longitude',
-                'reports.event_at',
-                'reports.location_area',
-                'reports.status',
-                'reports.published_at',
-                'categories.name as category_name'
-            )
-            ->orderByDesc('reports.created_at')
+        $items = Report::query()
+            ->with('category')
+            ->publishedOfType(ReportType::FOUND)
+            ->filterBy($request->only(['q', 'category', 'location', 'color', 'date_from', 'date_to']))
+            ->orderByDesc('created_at')
             ->get();
 
         return view('found.index', compact('items', 'categories'));
@@ -73,7 +53,8 @@ class FoundItemController extends Controller
             'title' => ['required', 'string', 'max:160'],
             'category_id' => ['required', 'integer', 'exists:categories,id'],
             'description' => ['required', 'string'],
-            'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:10240'],
+            'color' => ['nullable', 'string', 'max:50'],
+            'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'extensions:jpg,jpeg,png,webp', 'max:10240'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'event_at' => ['nullable', 'date'],
@@ -81,13 +62,6 @@ class FoundItemController extends Controller
             'private_location_details' => ['nullable', 'string'],
             'private_identification_details' => ['nullable', 'string'],
         ]);
-
-        $userId = auth()->id() ?? DB::table('users')->value('id');
-        if (! $userId) {
-            return redirect()
-                ->route('login')
-                ->withErrors(['email' => 'Silakan masuk terlebih dahulu untuk mengirim laporan barang temuan.']);
-        }
 
         $photoPath = null;
         if ($request->hasFile('photo')) {
@@ -97,11 +71,12 @@ class FoundItemController extends Controller
         $now = now();
 
         $report = new Report;
-        $report->user_id = $userId;
+        $report->user_id = $request->user()->id;
         $report->category_id = $validated['category_id'];
         $report->type = ReportType::FOUND;
         $report->title = $validated['title'];
         $report->description = $validated['description'];
+        $report->color = filled($validated['color'] ?? null) ? trim($validated['color']) : null;
         $report->photo = $photoPath;
         $report->latitude = $validated['latitude'] ?? null;
         $report->longitude = $validated['longitude'] ?? null;
@@ -109,19 +84,21 @@ class FoundItemController extends Controller
         $report->location_area = $validated['location_area'];
         $report->private_location_details = $validated['private_location_details'] ?? null;
         $report->private_identification_details = $validated['private_identification_details'] ?? null;
-        $report->status = ReportStatus::PUBLISHED;
-        $report->published_at = $now;
+        $report->status = ReportStatus::DRAFT;
+        $report->published_at = null;
         $report->save();
 
         return redirect()
             ->route('found.index')
-            ->with('success', 'Laporan barang temuan berhasil disimpan.');
+            ->with('success', 'Laporan barang temuan berhasil dikirim dan sedang menunggu verifikasi admin.');
     }
 
     public function show(int $id): View
     {
+        $authId = auth()->id();
+
         $item = Report::query()
-            ->with('category')
+            ->with(['category', 'user'])
             ->select([
                 'id',
                 'user_id',
@@ -129,6 +106,8 @@ class FoundItemController extends Controller
                 'type',
                 'title',
                 'description',
+                'color',
+                'additional_info',
                 'photo',
                 'latitude',
                 'longitude',
@@ -140,18 +119,57 @@ class FoundItemController extends Controller
             ])
             ->where('id', $id)
             ->whereRaw('LOWER(type) = ?', ['found'])
-            ->whereIn('status', [ReportStatus::PUBLISHED->value, ReportStatus::RESOLVED->value])
+            ->where(function ($query) use ($authId): void {
+                $query->whereIn('status', [ReportStatus::PUBLISHED->value, ReportStatus::RESOLVED->value]);
+                if ($authId !== null) {
+                    $query->orWhere(function ($ownerQuery) use ($authId): void {
+                        $ownerQuery->where('user_id', $authId)
+                            ->where('status', ReportStatus::DRAFT->value);
+                    });
+                }
+            })
             ->firstOrFail();
 
-        $userClaim = auth()->check()
+        $userClaim = $authId !== null
             ? Claim::query()
                 ->where('report_id', $item->id)
-                ->where('claimant_id', auth()->id())
+                ->where('claimant_id', $authId)
                 ->whereNotIn('status', [ClaimStatus::WITHDRAWN->value])
                 ->latest()
                 ->first()
             : null;
 
-        return view('found.show', compact('item', 'userClaim'));
+        $handoverClaim = $authId !== null
+            ? Claim::query()
+                ->with(['claimant', 'report.user'])
+                ->where('report_id', $item->id)
+                ->whereIn('status', [ClaimStatus::APPROVED->value, ClaimStatus::COMPLETED->value])
+                ->where(function ($query) use ($authId, $item): void {
+                    $query->where('claimant_id', $authId);
+                    if ((int) $item->user_id === (int) $authId) {
+                        $query->orWhereNotNull('id');
+                    }
+                })
+                ->latest()
+                ->first()
+            : null;
+
+        $userHasOpenFlag = $authId !== null
+            && ReportFlag::query()
+                ->where('report_id', $item->id)
+                ->where('reporter_id', $authId)
+                ->where('status', ReportFlagStatus::OPEN->value)
+                ->exists();
+
+        $relatedMatches = ReportMatch::query()
+            ->with(['lostReport.category'])
+            ->where('found_report_id', $item->id)
+            ->whereIn('status', [MatchStatus::PROPOSED->value, MatchStatus::ACCEPTED->value])
+            ->whereHas('lostReport', fn ($query) => $query->where('status', ReportStatus::PUBLISHED->value))
+            ->orderByDesc('confidence_score')
+            ->take(3)
+            ->get();
+
+        return view('found.show', compact('item', 'userClaim', 'handoverClaim', 'userHasOpenFlag', 'relatedMatches'));
     }
 }

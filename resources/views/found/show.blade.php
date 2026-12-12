@@ -19,6 +19,12 @@
 
         <h1>{{ $item->title }}</h1>
 
+        @if ($item->status === \App\Enums\ReportStatus::DRAFT)
+            <div class="lost-detail-notice mb-3">
+                <strong>Menunggu Verifikasi Admin:</strong> Pratinjau ini hanya terlihat oleh Anda. Laporan akan tayang ke publik setelah diverifikasi admin.
+            </div>
+        @endif
+
         @if ($item->photo)
             <div style="margin: 16px 0; border-radius: 12px; overflow: hidden;">
                 <img src="{{ asset('storage/' . $item->photo) }}" alt="{{ $item->title }}" style="display: block; width: 100%; max-height: 360px; object-fit: cover;">
@@ -29,6 +35,10 @@
             <div class="lost-detail-meta__item">
                 <span class="lost-detail-meta__label">Kategori</span>
                 <span class="lost-detail-meta__value">{{ $item->category?->name ?? 'Lainnya' }}</span>
+            </div>
+            <div class="lost-detail-meta__item">
+                <span class="lost-detail-meta__label">Warna Barang</span>
+                <span class="lost-detail-meta__value">{{ $item->color ?: 'Tidak dicantumkan' }}</span>
             </div>
             <div class="lost-detail-meta__item">
                 <span class="lost-detail-meta__label">Lokasi Area Ditemukan</span>
@@ -48,10 +58,26 @@
             <strong>Perlindungan Privasi:</strong> Detail titik lokasi spesifik dan ciri khusus kepemilikan disimpan secara rahasia oleh sistem dan hanya diperiksa saat proses verifikasi klaim.
         </div>
 
-        <x-report-claim-section :report="$item" :existing-claim="$userClaim ?? null" />
+        <x-public-report-map :report="$item" mode="area" map-id="public-found-map" />
+
+        <x-report-smartmatch-box :report="$item" :matches="$relatedMatches ?? collect()" />
+
+        <x-report-claim-section :report="$item" :existing-claim="$userClaim ?? null" :handover-claim="$handoverClaim ?? null" />
+
+        <x-report-flag-section :report="$item" :user-has-open-flag="$userHasOpenFlag ?? false" />
 
         <div class="lost-form-actions mt-4">
             <a class="lost-button lost-button--light" href="{{ route('found.index') }}">← Kembali ke Daftar</a>
+            @if (auth()->check() && (int) auth()->id() === (int) $item->user_id)
+                @if (! in_array($item->status, [\App\Enums\ReportStatus::RESOLVED, \App\Enums\ReportStatus::CLOSED], true))
+                    <a class="lost-button lost-button--navy" href="{{ route('user.reports.edit', $item) }}">Edit Laporan</a>
+                @endif
+                <form method="POST" action="{{ route('user.reports.destroy', $item) }}" onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="lost-button lost-button--light" style="border-color: #f0c3bd; color: #8b332c;">Hapus Laporan</button>
+                </form>
+            @endif
         </div>
     </article>
 @endsection

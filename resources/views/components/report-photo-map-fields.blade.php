@@ -3,7 +3,15 @@
     'mapTitle',
     'mapInstructions',
     'coordinatesLabel',
+    'existingPhoto' => null,
+    'latitude' => null,
+    'longitude' => null,
 ])
+
+@php
+    $latValue = old('latitude', $latitude);
+    $lngValue = old('longitude', $longitude);
+@endphp
 
 <div class="lost-field">
     <label for="foto-barang">{{ $photoLabel }}</label>
@@ -22,9 +30,9 @@
     @enderror
     <img
         id="foto-preview"
-        src="#"
+        src="{{ $existingPhoto ? asset('storage/' . $existingPhoto) : '#' }}"
         alt="Pratinjau foto barang"
-        style="display: none; margin-top: 10px; max-height: 200px; border-radius: 10px; object-fit: cover; border: 1px solid #e5e7eb;"
+        style="display: {{ $existingPhoto ? 'block' : 'none' }}; margin-top: 10px; max-height: 200px; border-radius: 10px; object-fit: cover; border: 1px solid #e5e7eb;"
     >
 </div>
 
@@ -47,12 +55,12 @@
         style="width: 100%; height: 260px; margin-top: 8px; border-radius: 12px; overflow: hidden; border: 1px solid #d1d5db; z-index: 1;"
     ></div>
 
-    <input type="hidden" name="latitude" id="latitude" value="{{ old('latitude') }}">
-    <input type="hidden" name="longitude" id="longitude" value="{{ old('longitude') }}">
+    <input type="hidden" name="latitude" id="latitude" value="{{ $latValue }}">
+    <input type="hidden" name="longitude" id="longitude" value="{{ $lngValue }}">
 
     <span class="lost-field__hint" id="koordinat-info" style="margin-top: 6px;">
         {{ $coordinatesLabel }}
-        <strong id="koordinat-teks">{{ filled(old('latitude')) && filled(old('longitude')) ? old('latitude') . ', ' . old('longitude') : 'Belum dipilih' }}</strong>
+        <strong id="koordinat-teks">{{ filled($latValue) && filled($lngValue) ? $latValue . ', ' . $lngValue : 'Belum dipilih' }}</strong>
     </span>
     @error('latitude')
         <span class="lost-field__error">{{ $message }}</span>

@@ -26,6 +26,15 @@
                         />
 
                         <x-form-input
+                            name="username"
+                            label="Username"
+                            type="text"
+                            placeholder="Contoh: zakariyah_id"
+                            help="Opsional. Huruf, angka, tanda hubung (-), atau garis bawah (_). Dapat digunakan untuk masuk."
+                            autocomplete="username"
+                        />
+
+                        <x-form-input
                             name="email"
                             label="Alamat Email"
                             type="email"

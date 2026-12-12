@@ -145,6 +145,14 @@
                                                 Tolak
                                             </button>
                                         </form>
+                                    @elseif ($claim->status === \App\Enums\ClaimStatus::APPROVED)
+                                        <form method="POST" action="{{ route('admin.claims.complete', $claim) }}" onsubmit="return confirm('Tandai serah terima barang telah selesai (Completed)?');">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">
+                                                Selesai
+                                            </button>
+                                        </form>
                                     @endif
                                 </div>
                             </td>

@@ -7,7 +7,9 @@ use App\Enums\ReportStatus;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Claim;
+use App\Notifications\ClaimCompletedNotification;
 use App\Notifications\ClaimMatchedNotification;
+use App\Services\SmartMatchService;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -104,7 +106,7 @@ class AdminClaimController extends Controller
         ));
     }
 
-    public function approve(Request $request, Claim $claim): RedirectResponse
+    public function approve(Request $request, Claim $claim, SmartMatchService $smartMatch): RedirectResponse
     {
         $validated = $request->validate([
             'review_notes' => ['nullable', 'string', 'max:1000'],
@@ -166,6 +168,10 @@ class AdminClaimController extends Controller
         $claim->refresh();
         $claim->load(['report.user', 'claimant']);
 
+        if ($claim->report) {
+            $smartMatch->expireForReport($claim->report);
+        }
+
         if ($claim->claimant) {
             $claim->claimant->notify(new ClaimMatchedNotification($claim, 'claimant'));
         }
@@ -210,6 +216,47 @@ class AdminClaimController extends Controller
         ]);
 
         return back()->with('success', 'Pengajuan klaim berhasil ditolak.');
+    }
+
+    public function complete(Request $request, Claim $claim): RedirectResponse
+    {
+        $claim->load(['report.user', 'claimant']);
+        $report = $claim->report;
+
+        if ($claim->status !== ClaimStatus::APPROVED) {
+            return back()->withErrors([
+                'claim' => 'Hanya klaim berstatus disetujui yang dapat ditandai selesai (Completed).',
+            ]);
+        }
+
+        DB::transaction(function () use ($request, $claim, $report): void {
+            $claim->status = ClaimStatus::COMPLETED;
+            $claim->reviewed_by = $request->user()->id;
+            $claim->reviewed_at = now();
+            $claim->save();
+
+            if ($report && $report->status !== ReportStatus::RESOLVED) {
+                $report->status = ReportStatus::RESOLVED;
+                $report->save();
+            }
+
+            ActivityLog::record($request->user(), 'admin.claim.completed', $claim, [
+                'title' => $report?->title ?? 'Laporan #'.$claim->report_id,
+                'from' => ClaimStatus::APPROVED->value,
+                'to' => ClaimStatus::COMPLETED->value,
+                'claimant' => $claim->claimant?->name,
+            ]);
+        });
+
+        if ($claim->claimant) {
+            $claim->claimant->notify(new ClaimCompletedNotification($claim));
+        }
+
+        if ($report?->user && (int) $report->user->id !== (int) $claim->claimant?->id) {
+            $report->user->notify(new ClaimCompletedNotification($claim));
+        }
+
+        return back()->with('success', 'Status klaim diperbarui menjadi Selesai (Completed) dan notifikasi telah dikirim.');
     }
 
     private function readEncryptedOrPlain(callable $accessor, ?string $fallback): ?string

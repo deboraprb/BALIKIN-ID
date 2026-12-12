@@ -19,10 +19,19 @@ class AuthController extends Controller
 
     public function login(Request $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
+        $inputKey = $request->has('login') ? 'login' : 'email';
+
+        $validated = $request->validate([
+            $inputKey => ['required', 'string'],
+            'password' => ['required', 'string'],
         ]);
+
+        $identifier = trim($validated[$inputKey]);
+        $credentialField = filter_var($identifier, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $credentials = [
+            $credentialField => $credentialField === 'username' ? strtolower($identifier) : $identifier,
+            'password' => $validated['password'],
+        ];
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $user = Auth::user();
@@ -33,8 +42,8 @@ class AuthController extends Controller
                 $request->session()->regenerateToken();
 
                 return back()->withErrors([
-                    'email' => 'Akun Anda sedang dinonaktifkan. Silakan hubungi administrator.',
-                ])->onlyInput('email');
+                    $inputKey => 'Akun Anda sedang dinonaktifkan. Silakan hubungi administrator.',
+                ])->onlyInput($inputKey);
             }
 
             $request->session()->regenerate();
@@ -47,8 +56,8 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'Email atau kata sandi yang Anda masukkan salah.',
-        ])->onlyInput('email');
+            $inputKey => 'Email/username atau kata sandi yang Anda masukkan salah.',
+        ])->onlyInput($inputKey);
     }
 
     public function showRegister(): View
@@ -58,8 +67,13 @@ class AuthController extends Controller
 
     public function register(Request $request): RedirectResponse
     {
+        if ($request->filled('username')) {
+            $request->merge(['username' => strtolower(trim((string) $request->input('username')))]);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:191'],
+            'username' => ['nullable', 'string', 'min:3', 'max:50', 'alpha_dash', 'unique:users,username'],
             'email' => ['required', 'string', 'email', 'max:191', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:20'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
@@ -67,6 +81,7 @@ class AuthController extends Controller
 
         $user = User::create([
             'name' => $validated['name'],
+            'username' => $validated['username'] ?? null,
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
             'password' => $validated['password'],

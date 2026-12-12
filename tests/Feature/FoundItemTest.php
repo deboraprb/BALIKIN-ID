@@ -23,7 +23,8 @@ class FoundItemTest extends TestCase
         $indexResponse->assertSee('Atur Ulang');
         $indexResponse->assertSee('brand-mark', false);
 
-        $createResponse = $this->get(route('found.create', ['title' => 'Dompet hitam']));
+        $user = User::factory()->create();
+        $createResponse = $this->actingAs($user)->get(route('found.create', ['title' => 'Dompet hitam']));
         $createResponse->assertOk();
         $createResponse->assertSee('Lapor Barang Temuan');
         $createResponse->assertSee('Simpan Laporan Temuan');
@@ -52,11 +53,16 @@ class FoundItemTest extends TestCase
         ]);
 
         $response->assertRedirectToRoute('found.index');
-        $response->assertSessionHas('success', 'Laporan barang temuan berhasil disimpan.');
+        $response->assertSessionHas('success', 'Laporan barang temuan berhasil dikirim dan sedang menunggu verifikasi admin.');
 
         $report = Report::query()->where('title', 'Dompet Kulit Cokelat')->firstOrFail();
         $this->assertSame(ReportType::FOUND, $report->type);
-        $this->assertSame(ReportStatus::PUBLISHED, $report->status);
+        $this->assertSame(ReportStatus::DRAFT, $report->status);
+
+        // Publish report (simulating admin verification) before checking public detail
+        $report->status = ReportStatus::PUBLISHED;
+        $report->published_at = now();
+        $report->save();
 
         $detailResponse = $this->get(route('found.show', $report->id));
         $detailResponse->assertOk();
@@ -68,7 +74,8 @@ class FoundItemTest extends TestCase
 
     public function test_found_item_validation_messages_are_in_indonesian(): void
     {
-        $response = $this->from(route('found.create'))->post(route('found.store'), []);
+        $user = User::factory()->create();
+        $response = $this->actingAs($user)->from(route('found.create'))->post(route('found.store'), []);
 
         $response->assertRedirect(route('found.create'));
         $response->assertSessionHasErrors(['title', 'category_id', 'description', 'location_area']);

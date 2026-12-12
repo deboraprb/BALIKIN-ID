@@ -5,6 +5,7 @@
 
 @section('header-action')
     <a class="lost-text-link" href="{{ url('/') }}">Beranda</a>
+    <a class="lost-text-link" href="{{ route('search.index') }}">Cari Semua Barang</a>
     <a class="lost-button lost-button--primary lost-button--small" href="{{ route('lost.create') }}">
         Lapor Barang Hilang
     </a>
@@ -16,30 +17,7 @@
         <h1 id="judul-daftar">Daftar Barang Hilang</h1>
         <p class="lost-page-intro">Lihat laporan barang yang sedang dicari dan bantu menghubungkan kembali dengan pemiliknya.</p>
 
-        <form class="lost-filter-form" action="{{ route('lost.index') }}" method="GET">
-            <label class="lost-visually-hidden" for="filter-kategori">Pilih kategori</label>
-            <select class="lost-control" id="filter-kategori" name="category">
-                <option value="">Semua Kategori</option>
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" @selected(request('category') == $category->id)>
-                        {{ $category->name }}
-                    </option>
-                @endforeach
-            </select>
-
-            <label class="lost-visually-hidden" for="filter-lokasi">Cari berdasarkan lokasi</label>
-            <input
-                class="lost-control"
-                id="filter-lokasi"
-                type="search"
-                name="location"
-                value="{{ request('location') }}"
-                placeholder="Cari lokasi, misalnya Gedung A atau kantin"
-            >
-
-            <button class="lost-button lost-button--navy" type="submit">Terapkan Filter</button>
-            <a class="lost-button lost-button--light" href="{{ route('lost.index') }}">Atur Ulang</a>
-        </form>
+        <x-report-filter-form :action="route('lost.index')" :categories="$categories" />
     </section>
 
     @if (session('success'))
@@ -53,8 +31,8 @@
         </div>
     @elseif ($reports->isEmpty())
         <div class="lost-empty-state" role="status">
-            <p class="lost-empty-state__title">Belum ada laporan barang hilang.</p>
-            <p>Jika Anda kehilangan barang, buat laporan agar komunitas dapat membantu mencarinya.</p>
+            <p class="lost-empty-state__title">Belum ada laporan barang hilang yang sesuai.</p>
+            <p>Ubah kata kunci atau filter, atau buat laporan agar komunitas dapat membantu mencarinya.</p>
         </div>
     @else
         <section class="lost-report-grid" aria-label="Daftar laporan barang hilang">
@@ -67,7 +45,7 @@
                     @endif
                     <div class="lost-report-card__top">
                         <span class="lost-status">Sedang Dicari</span>
-                        <span class="lost-report-card__category">{{ $report->category?->name ?? 'Lainnya' }}</span>
+                        <span class="lost-report-card__category">{{ $report->category?->name ?? 'Lainnya' }}@if ($report->color) • {{ $report->color }}@endif</span>
                     </div>
                     <h2>{{ $report->title }}</h2>
                     <p class="lost-report-card__description">{{ $report->description }}</p>

@@ -118,6 +118,8 @@ return [
 
     'attributes' => [
         'name' => 'nama lengkap',
+        'username' => 'username',
+        'login' => 'email atau username',
         'email' => 'alamat email',
         'phone' => 'nomor telepon',
         'password' => 'kata sandi',
@@ -133,9 +135,13 @@ return [
         'status' => 'status',
         'sort_order' => 'urutan tampilan',
         'slug' => 'slug kategori',
+        'color' => 'warna barang',
+        'additional_info' => 'informasi tambahan',
         'ownership_proof' => 'bukti kepemilikan / ciri khusus',
         'claimant_message' => 'keterangan tambahan',
         'evidence' => 'foto bukti pendukung',
         'review_notes' => 'catatan verifikasi',
+        'reason' => 'alasan laporan mencurigakan',
+        'details' => 'keterangan tambahan',
     ],
 ];

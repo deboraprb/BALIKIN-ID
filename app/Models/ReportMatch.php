@@ -42,4 +42,9 @@ class ReportMatch extends Model
     {
         return $this->belongsTo(User::class, 'reviewed_by');
     }
+
+    public function scorePercentage(): int
+    {
+        return (int) round(((float) $this->confidence_score) * 100);
+    }
 }

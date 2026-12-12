@@ -22,6 +22,14 @@
                     <dt class="col-sm-4 text-muted">Kategori</dt>
                     <dd class="col-sm-8">{{ $report->category?->name ?? '-' }}</dd>
 
+                    <dt class="col-sm-4 text-muted">Warna Barang</dt>
+                    <dd class="col-sm-8">{{ $report->color ?: '-' }}</dd>
+
+                    @if ($report->additional_info)
+                        <dt class="col-sm-4 text-muted">Informasi Tambahan</dt>
+                        <dd class="col-sm-8">{{ $report->additional_info }}</dd>
+                    @endif
+
                     <dt class="col-sm-4 text-muted">Lokasi Area</dt>
                     <dd class="col-sm-8">{{ $report->location_area }}</dd>
 
@@ -141,6 +149,12 @@
                                     @method('PATCH')
                                     <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Tolak Klaim</button>
                                 </form>
+                            @elseif ($claimStatusValue === 'approved')
+                                <form method="POST" action="{{ route('admin.claims.complete', $claim) }}" onsubmit="return confirm('Tandai serah terima barang selesai (Completed)?');">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">Tandai Selesai (Completed)</button>
+                                </form>
                             @endif
                         </div>
                     </div>
@@ -148,6 +162,44 @@
                     <p class="small text-muted mb-0">Belum ada pengajuan klaim untuk laporan ini.</p>
                 @endforelse
             </div>
+
+            @if ($report->flags->isNotEmpty())
+                <div class="admin-card p-4 mt-4 border-danger-subtle">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h2 class="h5 fw-bold text-danger mb-0">Laporan Mencurigakan ({{ $report->flags->count() }})</h2>
+                        <a href="{{ route('admin.flags.index') }}" class="small fw-semibold text-decoration-underline">Kelola semua flag</a>
+                    </div>
+                    @foreach ($report->flags as $flag)
+                        <div class="border rounded-4 p-3 mb-2">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                                <strong class="small">{{ $flag->reasonLabel() }}</strong>
+                                <x-status-badge :status="$flag->status" />
+                            </div>
+                            <div class="small text-muted">
+                                Dilaporkan oleh {{ $flag->reporter?->name ?? '-' }} • {{ $flag->created_at->translatedFormat('d M Y, H:i') }} WIB
+                            </div>
+                            @if ($flag->details)
+                                <div class="small mt-1">{{ $flag->details }}</div>
+                            @endif
+                            @if ($flag->status === \App\Enums\ReportFlagStatus::OPEN)
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    <form method="POST" action="{{ route('admin.flags.resolve', $flag) }}" onsubmit="return confirm('Tolak laporan ini sebagai mencurigakan?');">
+                                        @csrf
+                                        @method('PATCH')
+                                        <input type="hidden" name="action" value="reject">
+                                        <button type="submit" class="btn btn-sm btn-danger rounded-pill px-3">Tolak Laporan</button>
+                                    </form>
+                                    <form method="POST" action="{{ route('admin.flags.dismiss', $flag) }}" onsubmit="return confirm('Tandai aman?');">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Tandai Aman</button>
+                                    </form>
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+            @endif
         </div>
 
         <div class="col-lg-4">

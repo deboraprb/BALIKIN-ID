@@ -13,17 +13,3 @@ if (reportStartForm) {
         reportStartForm.action = reportActions[reportType.value];
     });
 }
-
-document.querySelectorAll('[data-save-toggle]').forEach((button) => {
-    button.addEventListener('click', () => {
-        const isSaved = button.getAttribute('aria-pressed') === 'true';
-        const itemLabel = button.getAttribute('data-item-label') || 'barang';
-
-        button.setAttribute('aria-pressed', String(!isSaved));
-        button.setAttribute(
-            'aria-label',
-            isSaved ? `Simpan ${itemLabel}` : `Hapus ${itemLabel} dari daftar tersimpan`,
-        );
-        button.classList.toggle('is-saved', !isSaved);
-    });
-});
