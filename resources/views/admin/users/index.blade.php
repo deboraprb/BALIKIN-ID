@@ -10,11 +10,11 @@
 
     <div class="admin-card p-4 mb-4">
         <form action="{{ route('admin.users.index') }}" method="GET" class="row g-3 align-items-end">
-            <div class="col-md-5">
+            <div class="col-md-12 col-lg-5">
                 <label for="filter-user-q" class="form-label">Cari Nama / Email</label>
                 <input type="search" id="filter-user-q" name="q" value="{{ request('q') }}" class="form-control" placeholder="Nama atau email pengguna...">
             </div>
-            <div class="col-md-3">
+            <div class="col-md-6 col-lg-4">
                 <label for="filter-user-role" class="form-label">Peran</label>
                 <select id="filter-user-role" name="role" class="form-select">
                     <option value="">Semua Peran</option>
@@ -22,7 +22,7 @@
                     <option value="admin" @selected(request('role') === 'admin')>Admin</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-md-6 col-lg-3">
                 <label for="filter-user-status" class="form-label">Status</label>
                 <select id="filter-user-status" name="status" class="form-select">
                     <option value="">Semua Status</option>
@@ -30,9 +30,11 @@
                     <option value="suspended" @selected(request('status') === 'suspended')>Dinonaktifkan</option>
                 </select>
             </div>
-            <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-dark w-100 rounded-pill">Terapkan Filter</button>
-                <a href="{{ route('admin.users.index') }}" class="btn btn-outline-secondary rounded-pill">Atur Ulang</a>
+            <div class="col-12">
+                <div class="admin-filter-actions pt-2 border-top">
+                    <a href="{{ route('admin.users.index') }}" class="btn btn-outline-secondary rounded-pill">Atur Ulang</a>
+                    <button type="submit" class="btn btn-dark rounded-pill">Terapkan Filter</button>
+                </div>
             </div>
         </form>
     </div>

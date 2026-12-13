@@ -44,9 +44,9 @@
                         <option value="rejected" @selected(request('status') === 'rejected')>Ditolak</option>
                     </select>
                 </div>
-                <div class="col-md-6 d-flex gap-2">
-                    <button type="submit" class="btn btn-dark rounded-pill px-4">Terapkan Filter</button>
-                    <a href="{{ route('user.claims.index') }}" class="btn btn-outline-secondary rounded-pill px-3">Atur Ulang</a>
+                <div class="col-md-6 d-flex flex-wrap justify-content-md-end gap-2">
+                    <a href="{{ route('user.claims.index') }}" class="btn btn-outline-secondary rounded-pill">Atur Ulang</a>
+                    <button type="submit" class="btn btn-dark rounded-pill">Terapkan Filter</button>
                 </div>
             </form>
         </div>

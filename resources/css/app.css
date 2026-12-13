@@ -204,16 +204,29 @@ select {
 }
 
 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
     border-width: 1px;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 600;
+    line-height: 1.2;
     text-transform: uppercase;
-    padding: 0.58rem 1.25rem;
+    padding: 0.55rem 1.25rem;
+    white-space: nowrap;
+}
+
+.btn.w-100 {
+    white-space: normal;
+    text-align: center;
 }
 
 .btn-sm {
-    font-size: 0.7rem;
-    padding: 0.42rem 0.95rem;
+    min-height: 34px;
+    font-size: 0.68rem;
+    padding: 0.38rem 0.95rem;
 }
 
 .btn:hover,

@@ -23,7 +23,7 @@
 
     <div class="admin-card p-4 mb-4">
         <form action="{{ route('admin.matches.index') }}" method="GET" class="row g-3 align-items-end">
-            <div class="col-md-6">
+            <div class="col-md-6 col-lg-7">
                 <label for="filter-match-status" class="form-label">Status Kecocokan</label>
                 <select id="filter-match-status" name="status" class="form-select">
                     <option value="">Semua Status</option>
@@ -33,9 +33,11 @@
                     <option value="expired" @selected(request('status') === 'expired')>Kedaluwarsa</option>
                 </select>
             </div>
-            <div class="col-md-4 d-flex gap-2">
-                <button type="submit" class="btn btn-dark rounded-pill px-4">Terapkan Filter</button>
-                <a href="{{ route('admin.matches.index') }}" class="btn btn-outline-secondary rounded-pill px-3">Atur Ulang</a>
+            <div class="col-md-6 col-lg-5">
+                <div class="admin-filter-actions">
+                    <a href="{{ route('admin.matches.index') }}" class="btn btn-outline-secondary rounded-pill">Atur Ulang</a>
+                    <button type="submit" class="btn btn-dark rounded-pill">Terapkan Filter</button>
+                </div>
             </div>
         </form>
     </div>

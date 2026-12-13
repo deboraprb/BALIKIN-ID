@@ -17,7 +17,7 @@
 
     <div class="admin-card p-4 mb-4">
         <form action="{{ route('admin.flags.index') }}" method="GET" class="row g-3 align-items-end">
-            <div class="col-md-5">
+            <div class="col-md-6">
                 <label for="filter-reason" class="form-label">Alasan</label>
                 <select id="filter-reason" name="reason" class="form-select">
                     <option value="">Semua Alasan</option>
@@ -26,7 +26,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <label for="filter-status" class="form-label">Status Penanganan</label>
                 <select id="filter-status" name="status" class="form-select">
                     <option value="">Semua Status</option>
@@ -35,9 +35,11 @@
                     <option value="dismissed" @selected(request('status') === 'dismissed')>Diabaikan (Aman)</option>
                 </select>
             </div>
-            <div class="col-md-3 d-flex gap-2">
-                <button type="submit" class="btn btn-dark w-100 rounded-pill">Filter</button>
-                <a href="{{ route('admin.flags.index') }}" class="btn btn-outline-secondary rounded-pill">Reset</a>
+            <div class="col-12">
+                <div class="admin-filter-actions pt-2 border-top">
+                    <a href="{{ route('admin.flags.index') }}" class="btn btn-outline-secondary rounded-pill">Reset</a>
+                    <button type="submit" class="btn btn-dark rounded-pill">Filter</button>
+                </div>
             </div>
         </form>
     </div>

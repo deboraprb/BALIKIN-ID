@@ -12,11 +12,11 @@
 
     <div class="admin-card p-4 mb-4">
         <form action="{{ route('admin.reports.index') }}" method="GET" class="row g-3 align-items-end">
-            <div class="col-md-3">
+            <div class="col-md-6 col-lg-4">
                 <label for="filter-q" class="form-label">Cari Judul / Lokasi</label>
                 <input type="search" id="filter-q" name="q" value="{{ request('q') }}" class="form-control" placeholder="Kata kunci...">
             </div>
-            <div class="col-md-2">
+            <div class="col-md-6 col-lg-2">
                 <label for="filter-type" class="form-label">Jenis</label>
                 <select id="filter-type" name="type" class="form-select">
                     <option value="">Semua Jenis</option>
@@ -24,7 +24,7 @@
                     <option value="found" @selected(strtolower(request('type', '')) === 'found')>Barang Temuan</option>
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-6 col-lg-3">
                 <label for="filter-category" class="form-label">Kategori</label>
                 <select id="filter-category" name="category" class="form-select">
                     <option value="">Semua Kategori</option>
@@ -35,7 +35,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-md-6 col-lg-3">
                 <label for="filter-status" class="form-label">Status</label>
                 <select id="filter-status" name="status" class="form-select">
                     <option value="">Semua Status</option>
@@ -46,14 +46,16 @@
                     <option value="rejected" @selected(request('status') === 'rejected')>Ditolak</option>
                 </select>
             </div>
-            <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-dark w-100 rounded-pill">Terapkan Filter</button>
-                <a href="{{ route('admin.reports.index') }}" class="btn btn-outline-secondary rounded-pill">Atur Ulang</a>
-            </div>
             <div class="col-12">
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="filter-flagged" name="flagged" value="1" @checked(request()->boolean('flagged'))>
-                    <label class="form-check-label small" for="filter-flagged">Hanya tampilkan laporan yang ditandai mencurigakan</label>
+                <div class="admin-filter-footer">
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="filter-flagged" name="flagged" value="1" @checked(request()->boolean('flagged'))>
+                        <label class="form-check-label small" for="filter-flagged">Hanya tampilkan laporan yang ditandai mencurigakan</label>
+                    </div>
+                    <div class="admin-filter-actions">
+                        <a href="{{ route('admin.reports.index') }}" class="btn btn-outline-secondary rounded-pill">Atur Ulang</a>
+                        <button type="submit" class="btn btn-dark rounded-pill">Terapkan Filter</button>
+                    </div>
                 </div>
             </div>
         </form>

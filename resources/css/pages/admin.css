@@ -87,6 +87,24 @@
     box-shadow: none;
 }
 
+.admin-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.65rem;
+}
+
+.admin-filter-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #f0eee8;
+}
+
 .admin-table th {
     color: var(--balikin-ink-soft);
     font-family: var(--font-body);

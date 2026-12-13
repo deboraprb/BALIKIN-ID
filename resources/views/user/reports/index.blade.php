@@ -37,7 +37,7 @@
 
         <div class="card user-filter-card mb-4">
             <form action="{{ route('user.reports.index') }}" method="GET" class="row g-3 align-items-end">
-                <div class="col-md-4">
+                <div class="col-md-6 col-lg-4">
                     <label for="filter-type" class="form-label">Jenis Laporan</label>
                     <select id="filter-type" name="type" class="form-select">
                         <option value="">Semua Jenis</option>
@@ -45,7 +45,7 @@
                         <option value="found" @selected(strtolower(request('type', '')) === 'found')>Barang Temuan</option>
                     </select>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-6 col-lg-4">
                     <label for="filter-status" class="form-label">Status</label>
                     <select id="filter-status" name="status" class="form-select">
                         <option value="">Semua Status</option>
@@ -56,9 +56,9 @@
                         <option value="rejected" @selected(request('status') === 'rejected')>Ditolak</option>
                     </select>
                 </div>
-                <div class="col-md-4 d-flex gap-2">
-                    <button type="submit" class="btn btn-dark rounded-pill flex-grow-1">Terapkan Filter</button>
+                <div class="col-12 col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
                     <a href="{{ route('user.reports.index') }}" class="btn btn-outline-secondary rounded-pill">Atur Ulang</a>
+                    <button type="submit" class="btn btn-dark rounded-pill">Terapkan Filter</button>
                 </div>
             </form>
         </div>

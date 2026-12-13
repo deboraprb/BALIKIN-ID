@@ -17,7 +17,7 @@
 
     <div class="admin-card p-4 mb-4">
         <form action="{{ route('admin.claims.index') }}" method="GET" class="row g-3 align-items-end">
-            <div class="col-md-4">
+            <div class="col-md-12 col-lg-5">
                 <label for="filter-q" class="form-label">Cari Barang / Pengklaim</label>
                 <input
                     type="search"
@@ -28,7 +28,7 @@
                     placeholder="Nama barang, lokasi, atau nama/email pengklaim..."
                 >
             </div>
-            <div class="col-md-3">
+            <div class="col-md-6 col-lg-3">
                 <label for="filter-type" class="form-label">Jenis Laporan</label>
                 <select id="filter-type" name="type" class="form-select">
                     <option value="">Semua Jenis</option>
@@ -36,7 +36,7 @@
                     <option value="found" @selected(strtolower(request('type', '')) === 'found')>Barang Temuan</option>
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-6 col-lg-4">
                 <label for="filter-status" class="form-label">Status Klaim</label>
                 <select id="filter-status" name="status" class="form-select">
                     <option value="">Semua Status</option>
@@ -46,9 +46,11 @@
                     <option value="completed" @selected(request('status') === 'completed')>Selesai</option>
                 </select>
             </div>
-            <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-dark w-100 rounded-pill">Filter</button>
-                <a href="{{ route('admin.claims.index') }}" class="btn btn-outline-secondary rounded-pill">Reset</a>
+            <div class="col-12">
+                <div class="admin-filter-actions pt-2 border-top">
+                    <a href="{{ route('admin.claims.index') }}" class="btn btn-outline-secondary rounded-pill">Reset</a>
+                    <button type="submit" class="btn btn-dark rounded-pill">Filter</button>
+                </div>
             </div>
         </form>
     </div>
