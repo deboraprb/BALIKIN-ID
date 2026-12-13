@@ -12,7 +12,6 @@
                 <li class="nav-item"><a class="nav-link" href="{{ route('lost.index') }}">Barang Hilang</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('found.index') }}">Barang Temuan</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ url('/#how-it-works') }}">Cara kerja</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ url('/#community') }}">Komunitas kami</a></li>
             </ul>
 
             <div class="navbar-actions">

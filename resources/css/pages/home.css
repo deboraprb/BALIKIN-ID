@@ -254,6 +254,13 @@
     color: var(--balikin-navy);
     background: var(--balikin-sunshine);
     font-family: var(--font-body);
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.story-arrow:hover {
+    color: var(--balikin-navy);
+    background: var(--balikin-golden);
+    transform: translateY(-1px);
 }
 
 .hero-art__spark {

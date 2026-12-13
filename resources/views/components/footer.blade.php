@@ -1,4 +1,4 @@
-<footer class="balikin-footer" id="community">
+<footer class="balikin-footer">
     <div class="container">
         <div class="footer-main">
             <div class="footer-brand">
@@ -15,9 +15,9 @@
                     <a href="{{ url('/#how-it-works') }}">Cara kerja</a>
                 </div>
                 <div>
-                    <h2>Hubungi kami</h2>
-                    <a href="mailto:hello@balikin.id">Kontak kami</a>
-                    <a href="{{ url('/#community') }}">Panduan komunitas</a>
+                    <h2>Laporkan</h2>
+                    <a href="{{ route('lost.create') }}">Lapor barang hilang</a>
+                    <a href="{{ route('found.create') }}">Lapor barang temuan</a>
                 </div>
             </div>
         </div>

@@ -52,7 +52,7 @@
                                     <span class="story-kicker">DITEMUKAN DI DEKAT TAMAN</span>
                                     <h2>Satu tas punggung biru.<br>Selangkah lebih dekat pulang.</h2>
                                 </div>
-                                <span class="story-arrow" aria-hidden="true">↗</span>
+                                <a href="{{ route('found.index') }}" class="story-arrow" aria-label="Lihat daftar barang temuan">↗</a>
                             </div>
                         </div>
                         <div class="hero-floating-note">
@@ -176,38 +176,4 @@
             </div>
         </div>
     </section>
-
-    <x-modal
-        id="reportModal"
-        title="Mari bantu barang ini menemukan jalan pulang."
-        description="Mulai dengan beberapa detail awal. Anda dapat melengkapinya di langkah berikutnya."
-    >
-        <form
-            id="report-start-form"
-            class="modal-form-preview"
-            action="{{ route('found.create') }}"
-            data-found-action="{{ route('found.create') }}"
-            data-lost-action="{{ route('lost.create') }}"
-            method="GET"
-        >
-            <x-form-input
-                name="title"
-                label="Barang apa yang hilang atau ditemukan?"
-                placeholder="Contoh: Tas punggung biru"
-                required
-            />
-            <div class="form-field">
-                <label class="form-label" for="report-type">Saya ingin melaporkan</label>
-                <select class="form-select" id="report-type" name="report_type" required>
-                    <option value="found" selected>Barang yang saya temukan</option>
-                    <option value="lost">Barang yang hilang</option>
-                </select>
-            </div>
-            <x-primary-button type="submit" class="w-100 justify-content-center">
-                Lanjutkan
-                <span aria-hidden="true">↗</span>
-            </x-primary-button>
-            <p class="modal-privacy-note">Detail pribadi Anda akan selalu terjaga kerahasiaannya.</p>
-        </form>
-    </x-modal>
 @endsection
