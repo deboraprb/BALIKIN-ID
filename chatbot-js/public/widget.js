@@ -1,5 +1,8 @@
 (() => {
-  const API_URL = "http://localhost:3000/api/chat";
+  const currentScript = document.currentScript;
+  const API_URL =
+    currentScript?.dataset?.endpoint ||
+    (currentScript?.src ? new URL("/api/chat", currentScript.src).toString() : "/api/chat");
   let previousInteractionId = null;
 
   function initChatbot() {
@@ -350,7 +353,7 @@
         body.className = "cb-card-body";
 
         const badge = document.createElement("span");
-        const isLost = c.type === "lost";
+        const isLost = String(c.type || "").toLowerCase() === "lost";
         badge.className = "cb-badge " + (isLost ? "lost" : "found");
         badge.textContent = isLost ? "Barang Hilang" : "Barang Temuan";
         body.appendChild(badge);
@@ -370,7 +373,7 @@
         meta.textContent = parts.join(" • ");
         body.appendChild(meta);
 
-        if (c.url && /^https?:\/\/localhost:8000\//.test(c.url)) {
+        if (c.url && /^https?:\/\//i.test(c.url)) {
           const btn = document.createElement("a");
           btn.className = "cb-card-btn";
           btn.href = c.url;

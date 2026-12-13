@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="theme-color" content="#fff8e7">
         <meta name="description" content="Balikin.ID membantu barang yang hilang menemukan jalan pulang.">
 
@@ -18,5 +19,6 @@
             @yield('content')
         </main>
         <x-footer />
+        <x-chatbot-widget />
     </body>
 </html>

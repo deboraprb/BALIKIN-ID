@@ -1,17 +1,28 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import mysql from "mysql2/promise";
 import { GoogleGenAI } from "@google/genai";
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const laravelRoot = path.resolve(__dirname, "..");
 
-const laravelEnvPath = "C:\\BALIKIN-ID\\.env";
+dotenv.config({ path: path.join(__dirname, ".env") });
+
+const laravelEnvPath = path.join(laravelRoot, ".env");
 const laravelEnv = fs.existsSync(laravelEnvPath)
   ? dotenv.parse(fs.readFileSync(laravelEnvPath, "utf8"))
   : {};
+
+const appUrl = (
+  process.env.LARAVEL_APP_URL ||
+  laravelEnv.APP_URL ||
+  "http://localhost:8000"
+).replace(/\/+$/, "");
 
 const db = mysql.createPool({
   host: laravelEnv.DB_HOST || "127.0.0.1",
@@ -25,9 +36,10 @@ const db = mysql.createPool({
 
 // Arahkan tombol barang ke route publik User (bukan route /admin)
 function buildReportUrl(id, type) {
-  if (type === "found") return `http://localhost:8000/found-items/${id}`;
-  if (type === "lost") return `http://localhost:8000/lost-items/${id}`;
-  return `http://localhost:8000/search`;
+  const normalizedType = String(type || "").toLowerCase();
+  if (normalizedType === "found") return `${appUrl}/found-items/${id}`;
+  if (normalizedType === "lost") return `${appUrl}/lost-items/${id}`;
+  return `${appUrl}/search`;
 }
 
 // Deteksi path foto di folder public Laravel
@@ -38,31 +50,33 @@ function buildPhotoUrl(photo) {
   if (/^https?:\/\//i.test(clean)) return clean;
 
   const noSlash = clean.replace(/^\/+/, "");
-  const publicDir = "C:\\BALIKIN-ID\\public";
+  const publicDir = path.join(laravelRoot, "public");
   if (fs.existsSync(path.join(publicDir, noSlash))) {
-    return `http://localhost:8000/${noSlash}`;
+    return `${appUrl}/${noSlash}`;
   }
   if (fs.existsSync(path.join(publicDir, "storage", noSlash))) {
-    return `http://localhost:8000/storage/${noSlash}`;
+    return `${appUrl}/storage/${noSlash}`;
   }
-  return `http://localhost:8000/storage/${noSlash}`;
+  return `${appUrl}/storage/${noSlash}`;
 }
 
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY || laravelEnv.GEMINI_API_KEY,
+});
 
 const SYSTEM_INSTRUCTION = `
 Kamu adalah asisten virtual resmi website BALIKIN-ID (platform Lost & Found / Barang Hilang & Temuan).
 Jawablah dengan ramah, singkat, jelas, dan dalam Bahasa Indonesia.
 
 Panduan Sistem BALIKIN-ID untuk Pengguna:
-- Daftar Barang Ditemukan: http://localhost:8000/found-items
-- Daftar Barang Hilang: http://localhost:8000/lost-items
-- Pencarian: http://localhost:8000/search
+- Daftar Barang Ditemukan: ${appUrl}/found-items
+- Daftar Barang Hilang: ${appUrl}/lost-items
+- Pencarian: ${appUrl}/search
 - Untuk melapor barang hilang (/lost-items/create), melapor barang temuan (/found-items/create), atau mengajukan klaim barang, pengguna harus login terlebih dahulu lalu membuka halaman detail barangnya.
 
 Aturan Penting & Privasi:
@@ -277,7 +291,7 @@ app.post("/api/chat", async (req, res) => {
 
     const cards = selectedCards.slice(0, 5).map((r) => ({
       id: r.id,
-      type: r.type,
+      type: String(r.type || "").toLowerCase(),
       status: r.status,
       title: r.title,
       color: r.color,
@@ -298,7 +312,7 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
 db.query("SELECT 1")
   .then(() => {
     console.log(`Terhubung ke MySQL database: ${laravelEnv.DB_DATABASE || "balikin_id"}`);
