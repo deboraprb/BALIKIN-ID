@@ -36,8 +36,8 @@
                 </select>
             </div>
             <div class="col-md-3 d-flex gap-2">
-                <button type="submit" class="btn btn-dark w-100 rounded-3">Filter</button>
-                <a href="{{ route('admin.flags.index') }}" class="btn btn-outline-secondary rounded-3">Reset</a>
+                <button type="submit" class="btn btn-dark w-100 rounded-pill">Filter</button>
+                <a href="{{ route('admin.flags.index') }}" class="btn btn-outline-secondary rounded-pill">Reset</a>
             </div>
         </form>
     </div>

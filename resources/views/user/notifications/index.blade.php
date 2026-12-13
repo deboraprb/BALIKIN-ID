@@ -2,17 +2,21 @@
 
 @section('title', 'Notifikasi – Balikin.ID')
 
+@push('styles')
+    @vite('resources/css/pages/user-pages.css')
+@endpush
+
 @section('content')
-<section class="py-5">
+<section class="user-page-section">
     <div class="container">
         @if (session('success'))
-            <div class="alert alert-success rounded-3 mb-4" role="status">{{ session('success') }}</div>
+            <div class="alert alert-success mb-4" role="status">{{ session('success') }}</div>
         @endif
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="user-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
             <div>
-                <a href="{{ route('user.dashboard') }}" class="small text-decoration-underline">← Kembali ke Dasbor</a>
-                <h1 class="h3 fw-bold mt-2 mb-1">Notifikasi</h1>
+                <a href="{{ route('user.dashboard') }}" class="user-back-link">← Kembali ke Dasbor</a>
+                <h1 class="mt-2 mb-1">Notifikasi</h1>
                 <p class="text-muted mb-0">
                     Pembaruan status laporan, verifikasi klaim, dan konfirmasi pengembalian barang Anda.
                 </p>
@@ -35,9 +39,9 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white">
+        <div class="card user-list-card">
             @forelse ($notifications as $notification)
-                <div class="border-bottom py-3 d-flex flex-wrap justify-content-between align-items-start gap-3 {{ is_null($notification->read_at) ? 'bg-light px-3 rounded-3' : '' }}">
+                <div class="border-bottom py-3 d-flex flex-wrap justify-content-between align-items-start gap-3 {{ is_null($notification->read_at) ? 'user-notification-item--unread' : '' }}">
                     <div class="flex-grow-1">
                         <div class="fw-semibold">{{ $notification->data['title'] ?? 'Pemberitahuan Sistem' }}</div>
                         <div class="small text-muted mt-1">{{ $notification->data['message'] ?? 'Ada pembaruan pada aktivitas akun Anda.' }}</div>

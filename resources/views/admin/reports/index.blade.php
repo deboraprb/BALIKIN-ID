@@ -47,8 +47,8 @@
                 </select>
             </div>
             <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-dark w-100 rounded-3">Terapkan Filter</button>
-                <a href="{{ route('admin.reports.index') }}" class="btn btn-outline-secondary rounded-3">Atur Ulang</a>
+                <button type="submit" class="btn btn-dark w-100 rounded-pill">Terapkan Filter</button>
+                <a href="{{ route('admin.reports.index') }}" class="btn btn-outline-secondary rounded-pill">Atur Ulang</a>
             </div>
             <div class="col-12">
                 <div class="form-check">

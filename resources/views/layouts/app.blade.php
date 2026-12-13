@@ -8,8 +8,12 @@
 
         <title>@yield('title', 'Balikin.ID — Cahaya kecil yang menuntun barangmu pulang')</title>
 
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @stack('styles')
     </head>
     <body>
         <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -18,6 +22,6 @@
             @yield('content')
         </main>
         <x-footer />
-    <script src="https://angels-programmer-olympus-michael.trycloudflare.com/widget.js"></script>
-</body>
+        <x-chatbot-widget />
+    </body>
 </html>

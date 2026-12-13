@@ -2,8 +2,12 @@
 
 @section('title', 'Balikin.ID — Cahaya kecil yang menuntun barangmu pulang')
 
+@push('styles')
+    @vite('resources/css/pages/home.css')
+@endpush
+
 @section('content')
-    <section class="hero-section">
+    <section class="hero-section" style="--hero-bg-image: url('{{ asset('images/hero-sky.jpg') }}');">
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6">
@@ -120,7 +124,7 @@
             </div>
 
             @if ($latestReports->isEmpty())
-                <div class="lost-empty-state" role="status" style="border: 1px dashed #ffc94a; border-radius: 22px; padding: 32px; text-align: center; background: #fff;">
+                <div class="lost-empty-state home-empty-state" role="status">
                     <p class="mb-1 fw-semibold">Belum ada laporan barang yang sesuai.</p>
                     <p class="mb-0 text-muted small">Jadilah yang pertama membuat laporan agar komunitas dapat membantu.</p>
                 </div>
@@ -153,7 +157,13 @@
     <section class="kindness-section section-space">
         <div class="container">
             <div class="kindness-card">
-                <div class="kindness-card__sun" aria-hidden="true"></div>
+                <div class="kindness-card__media">
+                    <img
+                        src="{{ asset('images/kindness-search.jpg') }}"
+                        alt="Kaca pembesar menyorot detail bunga putih di padang rumput"
+                        loading="lazy"
+                    >
+                </div>
                 <div class="kindness-card__content">
                     <p class="eyebrow">KEBAIKAN SELALU BERBALAS KEBAIKAN</p>
                     <h2>Jadilah cahaya kecil<br>bagi seseorang hari ini.</h2>
@@ -162,15 +172,6 @@
                         Laporkan barang temuan
                         <span aria-hidden="true">↗</span>
                     </x-primary-button>
-                </div>
-                <div class="kindness-illustration" aria-hidden="true">
-                    <span class="kindness-illustration__halo"></span>
-                    <span class="kindness-illustration__bag">
-                        <span></span>
-                    </span>
-                    <span class="kindness-illustration__spark kindness-illustration__spark--a">✦</span>
-                    <span class="kindness-illustration__spark kindness-illustration__spark--b">✦</span>
-                    <span class="kindness-illustration__ground"></span>
                 </div>
             </div>
         </div>

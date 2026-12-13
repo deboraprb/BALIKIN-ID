@@ -1,0 +1,119 @@
+/* ==========================================================================
+   BALIKIN.ID — Admin Panel Shell & Shared Components (layouts/admin.blade.php)
+   Loaded ONLY on Admin pages (decoupled from public app.css).
+   ========================================================================== */
+.admin-body {
+    min-height: 100vh;
+    background: #fffdf6;
+    color: var(--balikin-navy);
+}
+
+.admin-topbar {
+    min-height: 74px;
+    border-bottom: 1px solid var(--balikin-border);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+}
+
+.admin-badge-role {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.32rem 0.85rem;
+    border: 1px solid #ffe18a;
+    border-radius: 9999px;
+    background: #fff1c7;
+    color: #8c4318;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 256px minmax(0, 1fr);
+    gap: 2rem;
+    padding-top: 2.25rem;
+    padding-bottom: 4rem;
+}
+
+.admin-sidebar {
+    position: sticky;
+    top: 5.75rem;
+    align-self: start;
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem;
+    border: 1px solid var(--balikin-border);
+    border-radius: 2px;
+    background: var(--balikin-white);
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: #465368;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.admin-nav-link:hover {
+    background: var(--balikin-cream);
+    border-color: #f1e8cf;
+    color: var(--balikin-navy);
+}
+
+.admin-nav-link--active {
+    background: var(--balikin-sunshine);
+    border-color: var(--balikin-navy);
+    color: var(--balikin-navy);
+    font-weight: 700;
+}
+
+.admin-card {
+    border: 1px solid var(--balikin-border);
+    border-radius: 2px;
+    background: var(--balikin-white);
+    box-shadow: none;
+}
+
+.admin-table th {
+    color: var(--balikin-ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--balikin-navy);
+}
+
+.admin-table td {
+    vertical-align: middle;
+    border-bottom-color: #f3f0e8;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+}
+
+@media (max-width: 991.98px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .admin-sidebar {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+}

@@ -23,10 +23,10 @@
                     $percent = $match->scorePercentage();
                 @endphp
                 @if ($candidate && $candidateUrl)
-                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 rounded-3 bg-white" style="border: 1px solid #f1e8cf;">
+                    <div class="lost-smartmatch-item">
                         <div>
                             <div class="d-flex flex-wrap align-items-center gap-2">
-                                <span class="badge rounded-pill" style="background: #eaf5ee; color: #2f765c;">✦ {{ $percent }}% Cocok</span>
+                                <span class="lost-smartmatch-item__score">✦ {{ $percent }}% Cocok</span>
                                 <a href="{{ $candidateUrl }}" class="fw-semibold text-decoration-none">{{ $candidate->title }}</a>
                             </div>
                             <div class="lost-field__hint mt-1">

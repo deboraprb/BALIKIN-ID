@@ -2,6 +2,10 @@
 
 @section('title', 'Detail Verifikasi Klaim — Admin Balikin.ID')
 
+@push('styles')
+    @vite('resources/css/pages/admin-detail.css')
+@endpush
+
 @section('content')
     @php
         $report = $claim->report;
@@ -27,7 +31,7 @@
         <div class="col-lg-7">
             <div class="admin-card p-4 mb-4">
                 <h2 class="h5 fw-bold mb-3">Bukti dari Pengklaim</h2>
-                <dl class="row mb-3">
+                <dl class="row admin-detail-dl mb-3">
                     <dt class="col-sm-4 text-muted">Nama Pengklaim</dt>
                     <dd class="col-sm-8 fw-semibold">{{ $claim->claimant?->name ?? '-' }}</dd>
 
@@ -50,7 +54,7 @@
                 <div class="border-top pt-3">
                     <h3 class="h6 fw-bold mb-2">Foto Bukti Pendukung Klaim</h3>
                     @if ($claim->evidence_path)
-                        <div class="rounded-4 overflow-hidden border mb-2" style="max-width: 480px;">
+                        <div class="admin-media-frame admin-media-frame--claim mb-2">
                             <img
                                 src="{{ asset('storage/' . $claim->evidence_path) }}"
                                 alt="Foto bukti klaim oleh {{ $claim->claimant?->name ?? 'pengklaim' }}"
@@ -79,7 +83,7 @@
                         </div>
                     </div>
 
-                    <dl class="row mb-3">
+                    <dl class="row admin-detail-dl mb-3">
                         <dt class="col-sm-4 text-muted">Judul Barang</dt>
                         <dd class="col-sm-8 fw-semibold">{{ $report->title }}</dd>
 
@@ -93,9 +97,9 @@
                         <dd class="col-sm-8 mb-0">{{ $report->description }}</dd>
                     </dl>
 
-                    <div class="p-3 rounded-4 mb-3" style="background: #fffdf3; border: 1px solid #ffdf80;">
-                        <h3 class="h6 fw-bold text-uppercase mb-2" style="color: #87421b;">Data Rahasia Pembuat Laporan (Pembanding)</h3>
-                        <dl class="row mb-0 small">
+                    <div class="admin-private-box p-3 mb-3">
+                        <h3 class="admin-private-box__title mb-2">Data Rahasia Pembuat Laporan (Pembanding)</h3>
+                        <dl class="row admin-detail-dl mb-0 small">
                             <dt class="col-sm-4 text-muted">Titik Lokasi Spesifik</dt>
                             <dd class="col-sm-8">{{ $privateLocation ?: 'Tidak dicantumkan' }}</dd>
 
@@ -107,7 +111,7 @@
                     @if ($report->photo)
                         <div class="mb-3">
                             <h3 class="h6 fw-bold mb-2">Foto Barang dari Pembuat Laporan</h3>
-                            <div class="rounded-4 overflow-hidden border" style="max-width: 480px;">
+                            <div class="admin-media-frame admin-media-frame--claim">
                                 <img
                                     src="{{ asset('storage/' . $report->photo) }}"
                                     alt="{{ $report->title }}"
@@ -173,7 +177,7 @@
                         </button>
                     </form>
                 @else
-                    <dl class="row mb-0">
+                    <dl class="row admin-detail-dl mb-0">
                         <dt class="col-sm-5 text-muted">Status Akhir</dt>
                         <dd class="col-sm-7"><x-status-badge :status="$claim->status" /></dd>
 

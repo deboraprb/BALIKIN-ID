@@ -2,17 +2,21 @@
 
 @section('title', 'Hasil SmartMatch – Balikin.ID')
 
+@push('styles')
+    @vite('resources/css/pages/user-pages.css')
+@endpush
+
 @section('content')
-<section class="py-5">
+<section class="user-page-section">
     <div class="container">
         @if (session('success'))
-            <div class="alert alert-success rounded-3 mb-4" role="status">{{ session('success') }}</div>
+            <div class="alert alert-success mb-4" role="status">{{ session('success') }}</div>
         @endif
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="user-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
             <div>
-                <a href="{{ route('user.dashboard') }}" class="small text-decoration-underline">← Kembali ke Dasbor</a>
-                <h1 class="h3 fw-bold mt-2 mb-1">Rekomendasi SmartMatch</h1>
+                <a href="{{ route('user.dashboard') }}" class="user-back-link">← Kembali ke Dasbor</a>
+                <h1 class="mt-2 mb-1">Rekomendasi SmartMatch</h1>
                 <p class="text-muted mb-0">
                     Hasil pencocokan otomatis antara laporan barang hilang dan barang temuan berdasarkan kategori, nama, warna, lokasi, dan waktu kejadian.
                 </p>
@@ -26,7 +30,7 @@
         </div>
 
         @if ($matches->isEmpty())
-            <div class="card border-0 shadow-sm rounded-4 p-5 bg-white text-center">
+            <div class="card user-list-card p-5 text-center">
                 <p class="fw-semibold mb-1">Belum ada rekomendasi SmartMatch yang sesuai.</p>
                 <p class="text-muted small mb-3">
                     Sistem akan secara otomatis membandingkan laporan Anda saat laporan baru dipublikasikan dan mengirimkan notifikasi bila ditemukan kecocokan.
@@ -49,10 +53,10 @@
                         $percent = $match->scorePercentage();
                         $reasons = $reasonsMap[$match->id] ?? [];
                     @endphp
-                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                    <div class="card user-match-card">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
                             <div class="d-flex flex-wrap align-items-center gap-2">
-                                <span class="badge rounded-pill px-3 py-2" style="background: {{ $percent >= 70 ? '#eaf5ee' : '#fff6d8' }}; color: {{ $percent >= 70 ? '#2f765c' : '#7b6119' }}; font-size: 0.85rem;">
+                                <span class="user-match-score {{ $percent >= 70 ? 'user-match-score--high' : 'user-match-score--mid' }}">
                                     ✦ {{ $percent }}% Cocok
                                 </span>
                                 <x-status-badge :status="$match->status" />
@@ -63,14 +67,14 @@
                         @if ($reasons !== [])
                             <div class="d-flex flex-wrap gap-2 mb-3">
                                 @foreach ($reasons as $reason)
-                                    <span class="badge rounded-pill text-bg-light border fw-normal px-3 py-2">{{ $reason }}</span>
+                                    <span class="user-match-reason">{{ $reason }}</span>
                                 @endforeach
                             </div>
                         @endif
 
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <div class="border rounded-4 p-3 h-100" style="background: #fffdf6;">
+                                <div class="user-match-panel">
                                     <div class="small text-muted fw-semibold text-uppercase mb-1">
                                         Laporan Anda ({{ $isLostOwner ? 'Barang Hilang' : 'Barang Temuan' }})
                                     </div>
@@ -84,7 +88,7 @@
                             </div>
 
                             <div class="col-md-6">
-                                <div class="border rounded-4 p-3 h-100" style="border-color: #ffdf80 !important; background: #fffbed;">
+                                <div class="user-match-panel user-match-panel--recommended">
                                     <div class="small fw-semibold text-uppercase mb-1" style="color: #87421b;">
                                         Rekomendasi ({{ $suggestedIsFound ? 'Barang Temuan' : 'Barang Hilang' }})
                                     </div>
@@ -93,7 +97,7 @@
                                             <img
                                                 src="{{ asset('storage/' . $suggestedReport->photo) }}"
                                                 alt="{{ $suggestedReport->title }}"
-                                                style="width: 68px; height: 68px; object-fit: cover; border-radius: 10px; flex-shrink: 0;"
+                                                class="user-match-thumb"
                                             >
                                         @endif
                                         <div>

@@ -2,15 +2,19 @@
 
 @section('title', 'Pengaturan Profil – Balikin.ID')
 
+@push('styles')
+    @vite('resources/css/pages/user-profile.css')
+@endpush
+
 @section('content')
-<section class="py-5">
+<section class="user-profile-section">
     <div class="container">
         <div class="row justify-content-center g-4">
             <div class="col-lg-6">
-                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h1 class="h4 fw-bold mb-0">Informasi Profil</h1>
-                        <a href="{{ route('user.dashboard') }}" class="small text-decoration-none">← Kembali ke Dasbor</a>
+                <div class="card user-profile-card">
+                    <div class="user-profile-card__header d-flex justify-content-between align-items-center gap-2">
+                        <h1 class="mb-0">Informasi Profil</h1>
+                        <a href="{{ route('user.dashboard') }}" class="text-link">← Kembali ke Dasbor</a>
                     </div>
 
                     @if (session('success'))
@@ -40,8 +44,10 @@
             </div>
 
             <div class="col-lg-6">
-                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
-                    <h2 class="h4 fw-bold mb-3">Ubah Kata Sandi</h2>
+                <div class="card user-profile-card">
+                    <div class="user-profile-card__header">
+                        <h2 class="mb-0">Ubah Kata Sandi</h2>
+                    </div>
 
                     @if (session('password_success'))
                         <div class="alert alert-success small">{{ session('password_success') }}</div>

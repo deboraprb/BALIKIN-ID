@@ -3,6 +3,10 @@
 @section('title', 'Lapor Barang Hilang — Balikin.ID')
 @section('description', 'Isi formulir laporan barang hilang di Balikin.ID.')
 
+@push('styles')
+    @vite('resources/css/pages/report-form.css')
+@endpush
+
 @section('header-action')
     <a class="lost-text-link" href="{{ route('lost.index') }}">← Kembali ke Daftar</a>
 @endsection

@@ -216,7 +216,7 @@
                     id="evidence-preview"
                     src="#"
                     alt="Pratinjau foto bukti klaim"
-                    style="display: none; margin-top: 10px; max-height: 200px; border-radius: 10px; object-fit: cover; border: 1px solid #e5e7eb;"
+                    class="lost-evidence-preview"
                 >
             </div>
 

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   BALIKIN.ID — User Sub-Pages
+   (user/reports/index, user/claims/index, user/matches/index, user/notifications/index)
+   ========================================================================== */
+.user-page-section {
+    padding: clamp(2.75rem, 5vw, 4.25rem) 0;
+    background: #fffdf6;
+    min-height: calc(100vh - 160px);
+}
+
+.user-page-header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--balikin-border);
+}
+
+.user-page-header h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.user-back-link {
+    display: inline-block;
+    color: var(--balikin-ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.user-back-link:hover {
+    color: var(--balikin-navy);
+}
+
+.user-filter-card,
+.user-list-card {
+    padding: 1.5rem;
+    border: 1px solid var(--balikin-border) !important;
+    border-radius: 2px !important;
+    background: var(--balikin-white);
+}
+
+.user-claim-item {
+    border: 1px solid var(--balikin-border);
+    border-radius: 2px;
+    padding: 1.35rem 1.5rem;
+    background: var(--balikin-white);
+    transition: border-color 150ms ease;
+}
+
+.user-claim-item:hover {
+    border-color: var(--balikin-navy);
+}
+
+.user-handover-box {
+    background: #fffdf3;
+    border: 1px solid #ffdf80;
+    border-radius: 2px;
+    padding: 0.9rem 1.1rem;
+}
+
+.user-match-card {
+    padding: 1.75rem;
+    border: 1px solid var(--balikin-border) !important;
+    border-radius: 2px !important;
+    background: var(--balikin-white);
+}
+
+.user-match-score {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+
+.user-match-score--high {
+    background: #eaf5ee;
+    color: #2f765c;
+    border-color: #b7dfc4;
+}
+
+.user-match-score--mid {
+    background: #fff6d8;
+    color: #7b6119;
+    border-color: #ffe18a;
+}
+
+.user-match-reason {
+    display: inline-flex;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--balikin-border);
+    border-radius: 9999px;
+    background: #fbfaf7;
+    color: var(--balikin-navy);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+}
+
+.user-match-panel {
+    border: 1px solid var(--balikin-border);
+    border-radius: 2px;
+    padding: 1.15rem;
+    background: #fffdf6;
+    height: 100%;
+}
+
+.user-match-panel--recommended {
+    border-color: #ffdf80;
+    background: #fffbed;
+}
+
+.user-match-thumb {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 1px solid var(--balikin-border);
+    flex-shrink: 0;
+}
+
+.user-notification-item--unread {
+    background: #fffdf5;
+    padding-inline: 1rem;
+    border-left: 2px solid var(--balikin-golden);
+}

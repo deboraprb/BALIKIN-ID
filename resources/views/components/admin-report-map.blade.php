@@ -28,7 +28,7 @@
     @if ($hasCoords)
         <div
             id="{{ $mapId }}"
-            style="width: 100%; height: 280px; border-radius: 14px; overflow: hidden; border: 1px solid #d1d5db; z-index: 1;"
+            class="admin-map-canvas"
         ></div>
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
             <span class="small text-muted">Titik perkiraan lokasi yang ditandai oleh pelapor.</span>
@@ -67,7 +67,7 @@
             });
         </script>
     @else
-        <div class="rounded-4 border p-3 bg-light text-muted small">
+        <div class="border p-3 bg-light text-muted small">
             Pelapor tidak menyertakan titik koordinat peta untuk laporan ini.
         </div>
     @endif

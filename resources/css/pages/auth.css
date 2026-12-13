@@ -1,0 +1,133 @@
+/* ==========================================================================
+   BALIKIN.ID — Authentication Pages (auth/login.blade.php, auth/register.blade.php)
+   ========================================================================== */
+.auth-section {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+    background: var(--balikin-cream);
+    border-bottom: 1px solid var(--balikin-border);
+}
+
+.auth-card {
+    padding: clamp(2rem, 4vw, 3rem);
+    border: 1px solid var(--balikin-navy) !important;
+    border-radius: 2px !important;
+    background: var(--balikin-white);
+    box-shadow: none !important;
+}
+
+.auth-card__header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--balikin-border);
+}
+
+.auth-card__eyebrow {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: #7a6b45;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.auth-card__header h1 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.auth-card__header p {
+    margin: 0;
+    color: var(--balikin-ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    line-height: 1.65;
+}
+
+.auth-card__footer {
+    margin-top: 2rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--balikin-border);
+    color: var(--balikin-ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    text-align: center;
+}
+
+.auth-card__footer a {
+    color: var(--balikin-navy);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-card__footer a:hover {
+    color: #111d30;
+}
+
+.auth-google-btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--balikin-navy);
+    border-radius: 9999px;
+    color: var(--balikin-navy);
+    background: var(--balikin-white);
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.auth-google-btn:hover {
+    color: var(--balikin-navy);
+    background: var(--balikin-cream);
+    border-color: var(--balikin-navy);
+    transform: translateY(-1px);
+}
+
+.auth-google-btn__icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.auth-divider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.35rem 0;
+}
+
+.auth-divider::before {
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--balikin-border);
+    content: '';
+}
+
+.auth-divider span {
+    position: relative;
+    padding: 0 0.8rem;
+    background: var(--balikin-white);
+    color: var(--balikin-ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}

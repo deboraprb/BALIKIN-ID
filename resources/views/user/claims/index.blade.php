@@ -2,15 +2,19 @@
 
 @section('title', 'Klaim Saya – Balikin.ID')
 
+@push('styles')
+    @vite('resources/css/pages/user-pages.css')
+@endpush
+
 @section('content')
-<section class="py-5">
+<section class="user-page-section">
     <div class="container">
         @if (session('success'))
-            <div class="alert alert-success rounded-3 mb-4" role="status">{{ session('success') }}</div>
+            <div class="alert alert-success mb-4" role="status">{{ session('success') }}</div>
         @endif
 
         @if ($errors->any())
-            <div class="alert alert-danger rounded-3 mb-4" role="alert">
+            <div class="alert alert-danger mb-4" role="alert">
                 <ul class="mb-0 ps-3">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -19,19 +23,19 @@
             </div>
         @endif
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="user-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
             <div>
-                <a href="{{ route('user.dashboard') }}" class="small text-decoration-underline">← Kembali ke Dasbor</a>
-                <h1 class="h3 fw-bold mt-2 mb-1">Klaim Saya</h1>
+                <a href="{{ route('user.dashboard') }}" class="user-back-link">← Kembali ke Dasbor</a>
+                <h1 class="mt-2 mb-1">Klaim Saya</h1>
                 <p class="text-muted mb-0">Pantau status verifikasi pengajuan klaim barang hilang maupun barang temuan Anda.</p>
             </div>
             <a href="{{ route('search.index') }}" class="btn btn-outline-dark rounded-pill px-4">Jelajahi Barang</a>
         </div>
 
-        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white mb-4">
+        <div class="card user-filter-card mb-4">
             <form action="{{ route('user.claims.index') }}" method="GET" class="row g-3 align-items-end">
                 <div class="col-md-6">
-                    <label for="filter-claim-status" class="form-label small fw-semibold">Status Klaim</label>
+                    <label for="filter-claim-status" class="form-label">Status Klaim</label>
                     <select id="filter-claim-status" name="status" class="form-select">
                         <option value="">Semua Status</option>
                         <option value="pending" @selected(request('status') === 'pending')>Menunggu Verifikasi</option>
@@ -41,13 +45,13 @@
                     </select>
                 </div>
                 <div class="col-md-6 d-flex gap-2">
-                    <button type="submit" class="btn btn-dark rounded-3 px-4">Terapkan Filter</button>
-                    <a href="{{ route('user.claims.index') }}" class="btn btn-outline-secondary rounded-3 px-3">Atur Ulang</a>
+                    <button type="submit" class="btn btn-dark rounded-pill px-4">Terapkan Filter</button>
+                    <a href="{{ route('user.claims.index') }}" class="btn btn-outline-secondary rounded-pill px-3">Atur Ulang</a>
                 </div>
             </form>
         </div>
 
-        <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white">
+        <div class="card user-list-card">
             @if ($claims->isEmpty())
                 <div class="text-center py-5">
                     <p class="fw-semibold mb-1">Belum ada pengajuan klaim.</p>
@@ -65,7 +69,7 @@
                                 : null;
                             $statusVal = $claim->status instanceof \BackedEnum ? $claim->status->value : (string) $claim->status;
                         @endphp
-                        <div class="border rounded-4 p-3 p-md-4">
+                        <div class="user-claim-item">
                             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
                                 <div>
                                     @if ($detailUrl)
@@ -95,7 +99,7 @@
                             @endif
 
                             @if ($statusVal === 'approved' && $report?->user)
-                                <div class="small p-3 rounded-3 mb-3" style="background: #fffdf3; border: 1px solid #ffdf80;">
+                                <div class="small user-handover-box mb-3">
                                     <strong>Koordinasi Serah Terima — Kontak Pembuat Laporan:</strong><br>
                                     Nama: {{ $report->user->name }} • Email: {{ $report->user->email }} • Telepon/WA: {{ $report->user->phone ?: 'Tidak dicantumkan' }}
                                 </div>

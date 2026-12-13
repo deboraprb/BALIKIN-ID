@@ -32,18 +32,18 @@
         id="foto-preview"
         src="{{ $existingPhoto ? asset('storage/' . $existingPhoto) : '#' }}"
         alt="Pratinjau foto barang"
-        style="display: {{ $existingPhoto ? 'block' : 'none' }}; margin-top: 10px; max-height: 200px; border-radius: 10px; object-fit: cover; border: 1px solid #e5e7eb;"
+        class="lost-photo-preview"
+        style="display: {{ $existingPhoto ? 'block' : 'none' }};"
     >
 </div>
 
 <div class="lost-field">
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+    <div class="lost-map-picker__header">
         <label for="peta-lokasi" style="margin-bottom: 0;">{{ $mapTitle }}</label>
         <button
             type="button"
             id="btn-lokasi-saya"
-            class="lost-text-link"
-            style="background: transparent; border: 1px solid currentColor; border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 0.85rem;"
+            class="lost-text-link lost-map-picker__btn"
         >
             Gunakan Lokasi Saya
         </button>
@@ -52,7 +52,7 @@
 
     <div
         id="peta-lokasi"
-        style="width: 100%; height: 260px; margin-top: 8px; border-radius: 12px; overflow: hidden; border: 1px solid #d1d5db; z-index: 1;"
+        class="lost-map-picker__canvas"
     ></div>
 
     <input type="hidden" name="latitude" id="latitude" value="{{ $latValue }}">

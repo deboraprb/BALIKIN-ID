@@ -3,6 +3,10 @@
 @section('title', $item->title . ' — Barang Temuan — Balikin.ID')
 @section('description', 'Detail laporan barang temuan di Balikin.ID.')
 
+@push('styles')
+    @vite('resources/css/pages/report-detail.css')
+@endpush
+
 @section('header-action')
     <a class="lost-text-link" href="{{ route('found.index') }}">← Kembali ke Daftar</a>
     <a class="lost-button lost-button--primary lost-button--small" href="{{ route('found.create') }}">
@@ -26,8 +30,8 @@
         @endif
 
         @if ($item->photo)
-            <div style="margin: 16px 0; border-radius: 12px; overflow: hidden;">
-                <img src="{{ asset('storage/' . $item->photo) }}" alt="{{ $item->title }}" style="display: block; width: 100%; max-height: 360px; object-fit: cover;">
+            <div class="lost-detail-photo">
+                <img src="{{ asset('storage/' . $item->photo) }}" alt="{{ $item->title }}">
             </div>
         @endif
 
@@ -75,7 +79,7 @@
                 <form method="POST" action="{{ route('user.reports.destroy', $item) }}" onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="lost-button lost-button--light" style="border-color: #f0c3bd; color: #8b332c;">Hapus Laporan</button>
+                    <button type="submit" class="lost-button lost-button--danger">Hapus Laporan</button>
                 </form>
             @endif
         </div>

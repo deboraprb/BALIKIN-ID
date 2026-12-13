@@ -2,6 +2,10 @@
 
 @section('title', 'Detail Pengguna — Admin Balikin.ID')
 
+@push('styles')
+    @vite('resources/css/pages/admin-detail.css')
+@endpush
+
 @section('content')
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
@@ -15,7 +19,7 @@
         <div class="col-lg-8">
             <div class="admin-card p-4 mb-4">
                 <h2 class="h5 fw-bold mb-3">Informasi Akun Pengguna</h2>
-                <dl class="row mb-0">
+                <dl class="row admin-detail-dl mb-0">
                     <dt class="col-sm-4 text-muted">Nama Lengkap</dt>
                     <dd class="col-sm-8">{{ $user->name }}</dd>
 

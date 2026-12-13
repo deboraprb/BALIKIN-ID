@@ -7,6 +7,10 @@
 @section('title', 'Edit Laporan — ' . $report->title . ' — Balikin.ID')
 @section('description', 'Perbarui informasi laporan barang Anda di Balikin.ID.')
 
+@push('styles')
+    @vite('resources/css/pages/report-form.css')
+@endpush
+
 @section('header-action')
     <a class="lost-text-link" href="{{ route('user.reports.index') }}">← Kembali ke Laporan Saya</a>
 @endsection

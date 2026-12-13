@@ -2,6 +2,10 @@
 
 @section('title', 'Dasbor Admin — Balikin.ID')
 
+@push('styles')
+    @vite('resources/css/pages/admin-dashboard.css')
+@endpush
+
 @section('content')
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
@@ -101,8 +105,8 @@
                             <tr>
                                 <td class="fw-semibold">{{ $categoryStat->name }}</td>
                                 <td>
-                                    <div class="progress" style="height: 8px; background-color: #f3efe2;" role="progressbar" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100">
-                                        <div class="progress-bar" style="width: {{ $percentage }}%; background-color: #f5bd32;"></div>
+                                    <div class="progress admin-progress" role="progressbar" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar admin-progress__bar" style="width: {{ $percentage }}%;"></div>
                                     </div>
                                 </td>
                                 <td class="text-center">{{ $categoryStat->lost_reports_count }}</td>

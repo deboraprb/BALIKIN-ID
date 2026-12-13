@@ -1,0 +1,260 @@
+/* ==========================================================================
+   BALIKIN.ID — Reports Catalog & Search Pages
+   (lost/index.blade.php, found/index.blade.php, search/index.blade.php)
+   ========================================================================== */
+.lost-list-panel {
+    margin-bottom: 36px;
+    padding: 30px 28px 26px;
+    border: 1px solid #ffe18a;
+    border-radius: 2px;
+    background: #fffbed;
+}
+
+.lost-list-panel h1 {
+    margin: 12px 0 6px;
+    color: #17243b;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.lost-filter-form {
+    display: grid;
+    grid-template-columns: minmax(170px, 1fr) minmax(200px, 1.05fr) minmax(130px, 0.82fr) auto;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #f1e8cf;
+}
+
+.lost-filter-form--advanced {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+}
+
+.lost-filter-form__field {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+}
+
+.lost-filter-form__field--wide {
+    grid-column: span 2;
+}
+
+.lost-filter-form__label {
+    margin: 0;
+    color: #566276;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.lost-filter-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding-top: 6px;
+}
+
+.lost-results-count {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e8e5dc;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    color: #566276;
+    letter-spacing: 0.03em;
+}
+
+.lost-report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.lost-report-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid #e8e5dc;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: none;
+    transition: border-color 160ms ease;
+}
+
+.lost-report-card:hover {
+    border-color: #17243b;
+}
+
+.lost-report-card__media {
+    margin: -20px -20px 16px;
+    overflow: hidden;
+    border-bottom: 1px solid #e8e5dc;
+    background: #fff8e7;
+}
+
+.lost-report-card__media img {
+    display: block;
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    transition: transform 320ms ease;
+}
+
+.lost-report-card:hover .lost-report-card__media img {
+    transform: scale(1.03);
+}
+
+.lost-report-card__top,
+.lost-report-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.lost-status {
+    display: inline-flex;
+    padding: 4px 10px;
+    border: 1px solid #ffe18a;
+    border-radius: 9999px;
+    color: #8c4318;
+    background: #fff1c7;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.lost-status--found {
+    border-color: #b7dfc4;
+    color: #236043;
+    background: #e7f6ee;
+}
+
+.lost-report-card__category {
+    overflow: hidden;
+    color: #768195;
+    font-family: var(--font-body);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lost-report-card h2 {
+    margin: 14px 0 6px;
+    color: #17243b;
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.lost-report-card__description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: #657187;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.65;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.lost-report-card__meta {
+    margin-top: auto;
+    padding-top: 16px;
+    color: #748094;
+    font-family: var(--font-body);
+    font-size: 11px;
+}
+
+.lost-report-card__meta span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lost-report-card__meta time {
+    flex-shrink: 0;
+}
+
+.lost-report-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #f0eee8;
+}
+
+.lost-report-card__detail-link {
+    color: #17243b;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.lost-report-card__detail-link:hover {
+    color: #9e6a00;
+}
+
+@media (max-width: 991.98px) {
+    .lost-report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .lost-filter-form,
+    .lost-filter-form--advanced {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .lost-list-panel {
+        margin-bottom: 24px;
+        padding: 22px 18px 18px;
+    }
+
+    .lost-filter-form,
+    .lost-filter-form--advanced {
+        grid-template-columns: 1fr;
+    }
+
+    .lost-filter-form__field--wide {
+        grid-column: auto;
+    }
+
+    .lost-filter-form__actions {
+        justify-content: stretch;
+    }
+
+    .lost-filter-form__actions .lost-button {
+        flex: 1 1 auto;
+    }
+
+    .lost-report-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}

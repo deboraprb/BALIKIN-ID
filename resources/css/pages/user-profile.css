@@ -1,0 +1,31 @@
+/* ==========================================================================
+   BALIKIN.ID — User Profile & Password Page (user/profile.blade.php)
+   ========================================================================== */
+.user-profile-section {
+    padding: clamp(2.75rem, 5vw, 4.25rem) 0;
+    background: #fffdf6;
+    min-height: calc(100vh - 160px);
+}
+
+.user-profile-card {
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    border: 1px solid var(--balikin-border) !important;
+    border-radius: 2px !important;
+    background: var(--balikin-white);
+    height: 100%;
+}
+
+.user-profile-card__header {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--balikin-border);
+}
+
+.user-profile-card__header h1,
+.user-profile-card__header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}

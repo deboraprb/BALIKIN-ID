@@ -3,6 +3,10 @@
 @section('title', 'Daftar Barang Temuan — Balikin.ID')
 @section('description', 'Temukan barang yang berhasil diamankan dan cocokkan dengan laporan kehilangan di Balikin.ID.')
 
+@push('styles')
+    @vite('resources/css/pages/reports-list.css')
+@endpush
+
 @section('header-action')
     <a class="lost-text-link" href="{{ url('/') }}">Beranda</a>
     <a class="lost-text-link" href="{{ route('search.index') }}">Cari Semua Barang</a>
@@ -39,7 +43,9 @@
             @foreach ($items as $item)
                 <article class="lost-report-card">
                     @if ($item->photo)
-                        <div style="margin-bottom: 10px; border-radius: 8px; overflow: hidden;"><img src="{{ asset('storage/' . $item->photo) }}" alt="{{ $item->title }}" style="width: 100%; height: 160px; object-fit: cover; display: block;"></div>
+                        <div class="lost-report-card__media">
+                            <img src="{{ asset('storage/' . $item->photo) }}" alt="{{ $item->title }}">
+                        </div>
                     @endif
                     <div class="lost-report-card__top">
                         <span class="lost-status lost-status--found">Barang Temuan</span>

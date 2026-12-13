@@ -34,8 +34,8 @@
                 </select>
             </div>
             <div class="col-md-4 d-flex gap-2">
-                <button type="submit" class="btn btn-dark rounded-3 px-4">Terapkan Filter</button>
-                <a href="{{ route('admin.matches.index') }}" class="btn btn-outline-secondary rounded-3 px-3">Atur Ulang</a>
+                <button type="submit" class="btn btn-dark rounded-pill px-4">Terapkan Filter</button>
+                <a href="{{ route('admin.matches.index') }}" class="btn btn-outline-secondary rounded-pill px-3">Atur Ulang</a>
             </div>
         </form>
     </div>

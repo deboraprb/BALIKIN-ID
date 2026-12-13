@@ -34,7 +34,6 @@
         <div
             id="{{ $mapId }}"
             class="lost-map-panel__canvas"
-            style="width: 100%; height: 300px; margin-top: 12px; border-radius: 14px; overflow: hidden; border: 1px solid #e4decb; background: #f6f3e8; position: relative; z-index: 1;"
         ></div>
 
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">

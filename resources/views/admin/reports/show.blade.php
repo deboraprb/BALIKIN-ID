@@ -2,6 +2,10 @@
 
 @section('title', 'Detail Laporan — Admin Balikin.ID')
 
+@push('styles')
+    @vite('resources/css/pages/admin-detail.css')
+@endpush
+
 @section('content')
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
@@ -15,7 +19,7 @@
         <div class="col-lg-8">
             <div class="admin-card p-4 mb-4">
                 <h2 class="h5 fw-bold mb-3">Informasi Laporan</h2>
-                <dl class="row mb-0">
+                <dl class="row admin-detail-dl mb-0">
                     <dt class="col-sm-4 text-muted">Jenis Laporan</dt>
                     <dd class="col-sm-8">{{ strtolower($report->type?->value ?? $report->type) === 'found' ? 'Barang Temuan' : 'Barang Hilang' }}</dd>
 
@@ -47,7 +51,7 @@
             <div class="admin-card p-4 mb-4">
                 <h2 class="h5 fw-bold mb-3">Foto Barang dari Pelapor</h2>
                 @if ($report->photo)
-                    <div class="rounded-4 overflow-hidden border mb-2" style="max-width: 560px;">
+                    <div class="admin-media-frame mb-2">
                         <img
                             src="{{ asset('storage/' . $report->photo) }}"
                             alt="{{ $report->title }}"
@@ -68,9 +72,9 @@
                 <x-admin-report-map :report="$report" map-id="admin-report-detail-map" />
             </div>
 
-            <div class="admin-card p-4 mb-4" style="background: #fffdf3; border-color: #ffdf80;">
-                <h2 class="h6 fw-bold text-uppercase mb-3" style="color: #87421b;">Detail Rahasia Verifikasi (Hanya Admin)</h2>
-                <dl class="row mb-0">
+            <div class="admin-card admin-private-box p-4 mb-4">
+                <h2 class="admin-private-box__title mb-3">Detail Rahasia Verifikasi (Hanya Admin)</h2>
+                <dl class="row admin-detail-dl mb-0">
                     <dt class="col-sm-4 text-muted">Titik Lokasi Spesifik</dt>
                     <dd class="col-sm-8">{{ $privateLocation ?: 'Tidak dicantumkan' }}</dd>
 
@@ -92,7 +96,7 @@
                         $claimStatusValue = $claim->status instanceof \BackedEnum ? $claim->status->value : (string) $claim->status;
                         $isClaimPending = in_array($claimStatusValue, ['pending', 'more_info_requested'], true);
                     @endphp
-                    <div class="border rounded-4 p-3 mb-3">
+                    <div class="admin-sub-box mb-3">
                         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
                             <div>
                                 <div class="fw-semibold">{{ $claim->claimant?->name ?? 'Pengguna' }}</div>
@@ -118,7 +122,7 @@
                         @if ($claim->evidence_path)
                             <div class="mt-2 mb-3">
                                 <div class="small fw-semibold mb-1">Gambar Bukti Klaim:</div>
-                                <div class="rounded-3 overflow-hidden border mb-1" style="max-width: 320px;">
+                                <div class="admin-media-frame admin-media-frame--thumb mb-1">
                                     <img
                                         src="{{ asset('storage/' . $claim->evidence_path) }}"
                                         alt="Bukti klaim oleh {{ $claim->claimant?->name ?? 'pengklaim' }}"
@@ -170,7 +174,7 @@
                         <a href="{{ route('admin.flags.index') }}" class="small fw-semibold text-decoration-underline">Kelola semua flag</a>
                     </div>
                     @foreach ($report->flags as $flag)
-                        <div class="border rounded-4 p-3 mb-2">
+                        <div class="admin-sub-box mb-2">
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
                                 <strong class="small">{{ $flag->reasonLabel() }}</strong>
                                 <x-status-badge :status="$flag->status" />

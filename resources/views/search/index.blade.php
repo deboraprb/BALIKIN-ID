@@ -3,6 +3,10 @@
 @section('title', 'Cari Barang — Balikin.ID')
 @section('description', 'Cari laporan barang hilang dan barang temuan berdasarkan nama, kategori, warna, lokasi, dan tanggal.')
 
+@push('styles')
+    @vite('resources/css/pages/reports-list.css')
+@endpush
+
 @section('header-action')
     <a class="lost-text-link" href="{{ url('/') }}">Beranda</a>
     <a class="lost-button lost-button--primary lost-button--small" href="{{ route('lost.create') }}">
@@ -25,7 +29,7 @@
         />
     </section>
 
-    <p class="lost-page-intro" role="status" style="margin-bottom: 16px;">
+    <p class="lost-results-count" role="status">
         Ditemukan <strong>{{ $reports->count() }}</strong> laporan yang sesuai.
     </p>
 
@@ -43,8 +47,8 @@
                 @endphp
                 <article class="lost-report-card">
                     @if ($report->photo)
-                        <div style="margin-bottom: 10px; border-radius: 8px; overflow: hidden;">
-                            <img src="{{ asset('storage/' . $report->photo) }}" alt="{{ $report->title }}" style="width: 100%; height: 160px; object-fit: cover; display: block;">
+                        <div class="lost-report-card__media">
+                            <img src="{{ asset('storage/' . $report->photo) }}" alt="{{ $report->title }}">
                         </div>
                     @endif
                     <div class="lost-report-card__top">

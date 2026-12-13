@@ -43,4 +43,11 @@ return [
         'ca_bundle' => env('GEMINI_CA_BUNDLE'),
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+        'ca_bundle' => env('GOOGLE_CA_BUNDLE', env('GEMINI_CA_BUNDLE')),
+    ],
+
 ];

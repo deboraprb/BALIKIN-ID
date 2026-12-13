@@ -1,0 +1,102 @@
+/* ==========================================================================
+   BALIKIN.ID — User Dashboard Page (user/dashboard.blade.php)
+   ========================================================================== */
+.user-dash-section {
+    padding: clamp(2.75rem, 5vw, 4.25rem) 0;
+    background: #fffdf6;
+    min-height: calc(100vh - 160px);
+}
+
+.user-dash-header {
+    padding-bottom: 1.75rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--balikin-border);
+}
+
+.user-dash-header h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.user-stat-card {
+    padding: 1.5rem;
+    border: 1px solid #ffe18a !important;
+    border-radius: 2px !important;
+    background: #fffbed;
+    height: 100%;
+    transition: border-color 160ms ease;
+}
+
+.user-stat-card:hover {
+    border-color: var(--balikin-navy) !important;
+}
+
+.user-stat-card__label {
+    display: block;
+    color: var(--balikin-ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.user-stat-card__value {
+    margin: 0.55rem 0 0;
+    color: var(--balikin-navy);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.user-panel {
+    padding: 1.75rem;
+    border: 1px solid var(--balikin-border) !important;
+    border-radius: 2px !important;
+    background: var(--balikin-white);
+}
+
+.user-panel__header {
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--balikin-border);
+}
+
+.user-panel__header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.user-contact-box {
+    background: #fffdf3;
+    border: 1px solid #ffdf80;
+    border-radius: 2px;
+    padding: 0.65rem 0.85rem;
+}
+
+.user-match-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid #b7dfc4;
+    border-radius: 9999px;
+    background: #eaf5ee;
+    color: #2f765c;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.user-notification-row--unread {
+    background: #fffdf5;
+    padding-inline: 0.85rem;
+    border-left: 2px solid var(--balikin-golden);
+}

@@ -1,0 +1,49 @@
+/* ==========================================================================
+   BALIKIN.ID — Admin Dashboard Page (admin/dashboard.blade.php)
+   ========================================================================== */
+.admin-stat-card {
+    padding: 1.4rem;
+    border: 1px solid #ffe18a;
+    border-radius: 2px;
+    background: #fffbed;
+    height: 100%;
+    transition: border-color 150ms ease;
+}
+
+.admin-stat-card:hover {
+    border-color: var(--balikin-navy);
+}
+
+.admin-stat-card__label {
+    display: block;
+    color: var(--balikin-ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+.admin-stat-card__value {
+    margin-top: 0.5rem;
+    color: var(--balikin-navy);
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.admin-progress {
+    height: 8px;
+    background-color: #f3efe2;
+    border: 1px solid #e8e5dc;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.admin-progress__bar {
+    height: 100%;
+    background-color: var(--balikin-golden);
+}

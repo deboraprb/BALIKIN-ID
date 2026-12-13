@@ -1,0 +1,256 @@
+/* ==========================================================================
+   BALIKIN.ID — Report Detail Pages (lost/show.blade.php, found/show.blade.php)
+   ========================================================================== */
+.lost-detail-card {
+    width: min(100%, 860px);
+    margin: 0 auto;
+    padding: 36px;
+    border: 1px solid #ffe18a;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.lost-detail-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f1e8cf;
+}
+
+.lost-detail-card h1 {
+    margin: 18px 0 12px;
+    color: #17243b;
+    font-family: var(--font-heading);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.lost-detail-photo {
+    margin: 20px 0;
+    border: 1px solid #e8e5dc;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #fff8e7;
+}
+
+.lost-detail-photo img {
+    display: block;
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+.lost-detail-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+    padding: 20px;
+    border: 1px solid #f1e8cf;
+    border-radius: 2px;
+    background: #fffdf5;
+}
+
+.lost-detail-meta--single {
+    grid-template-columns: 1fr;
+}
+
+.lost-detail-meta__item {
+    display: grid;
+    gap: 5px;
+}
+
+.lost-detail-meta__label {
+    color: #748094;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.lost-detail-meta__value {
+    color: #17243b;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lost-detail-description {
+    margin: 0 0 24px;
+    color: #465368;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.lost-detail-notice {
+    padding: 16px 18px;
+    border: 1px solid #ffdf80;
+    border-radius: 2px;
+    background: #fffdf3;
+    color: #6b421f;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    line-height: 1.65;
+}
+
+.lost-map-panel {
+    margin-top: 26px;
+    padding: 22px;
+    border: 1px solid #f1e8cf;
+    border-radius: 2px;
+    background: #fffdf8;
+}
+
+.lost-map-panel h2 {
+    margin: 0 0 6px;
+    color: #17243b;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.lost-map-panel__canvas {
+    width: 100%;
+    height: 300px;
+    margin-top: 14px;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid #e4decb;
+    background: #f6f3e8;
+    position: relative;
+    z-index: 1;
+}
+
+.lost-smartmatch-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #f1e8cf;
+    border-radius: 2px;
+    background: #fff;
+}
+
+.lost-smartmatch-item__score {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid #b7dfc4;
+    border-radius: 9999px;
+    background: #eaf5ee;
+    color: #2f765c;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.lost-report-card__detail-link {
+    color: #17243b;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.lost-report-card__detail-link:hover {
+    color: #9e6a00;
+}
+
+.lost-claim-panel {
+    margin-top: 26px;
+    padding: 26px;
+    border: 1px solid #ffe18a;
+    border-radius: 2px;
+    background: #fffdf5;
+}
+
+.lost-claim-panel__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.lost-claim-panel h2 {
+    margin: 10px 0 0;
+    color: #17243b;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.lost-claim-status-box {
+    padding: 18px;
+    border: 1px solid #e4decb;
+    border-radius: 2px;
+    background: #fff;
+}
+
+.lost-claim-status-box__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.lost-report-form {
+    display: grid;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.lost-flag-section {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px dashed #e8dec2;
+}
+
+.lost-flag-summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.lost-evidence-preview {
+    display: none;
+    margin-top: 10px;
+    max-height: 200px;
+    border-radius: 2px;
+    object-fit: cover;
+    border: 1px solid #e8e5dc;
+}
+
+@media (max-width: 575.98px) {
+    .lost-detail-card {
+        padding: 22px 18px;
+    }
+
+    .lost-detail-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .lost-claim-panel,
+    .lost-map-panel {
+        padding: 18px;
+    }
+}

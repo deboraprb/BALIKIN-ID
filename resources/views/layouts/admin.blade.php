@@ -7,8 +7,12 @@
         <meta name="description" content="@yield('description', 'Panel Administrasi Balikin.ID')">
         <title>@yield('title', 'Panel Admin — Balikin.ID')</title>
 
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
         @fonts
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.css', 'resources/css/pages/admin.css', 'resources/js/app.js'])
+        @stack('styles')
     </head>
     <body class="admin-body">
         <a class="skip-link" href="#konten-admin">Lewati ke konten utama</a>
@@ -83,11 +87,11 @@
 
             <main id="konten-admin" class="min-w-0">
                 @if (session('success'))
-                    <div class="alert alert-success rounded-4 mb-4" role="status">{{ session('success') }}</div>
+                    <div class="alert alert-success mb-4" role="status">{{ session('success') }}</div>
                 @endif
 
                 @if ($errors->any())
-                    <div class="alert alert-danger rounded-4 mb-4" role="alert">
+                    <div class="alert alert-danger mb-4" role="alert">
                         <ul class="mb-0 ps-3">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -99,6 +103,5 @@
                 @yield('content')
             </main>
         </div>
-    <script src="https://angels-programmer-olympus-michael.trycloudflare.com/widget.js"></script>
-</body>
+    </body>
 </html>

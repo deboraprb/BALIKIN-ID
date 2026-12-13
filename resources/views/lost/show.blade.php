@@ -3,6 +3,10 @@
 @section('title', $report->title . ' — Barang Hilang — Balikin.ID')
 @section('description', 'Detail laporan barang hilang di Balikin.ID.')
 
+@push('styles')
+    @vite('resources/css/pages/report-detail.css')
+@endpush
+
 @section('header-action')
     <a class="lost-text-link" href="{{ route('lost.index') }}">← Kembali ke Daftar</a>
     <a class="lost-button lost-button--primary lost-button--small" href="{{ route('lost.create') }}">
@@ -26,8 +30,8 @@
         @endif
 
         @if ($report->photo)
-            <div style="margin: 16px 0; border-radius: 12px; overflow: hidden;">
-                <img src="{{ asset('storage/' . $report->photo) }}" alt="{{ $report->title }}" style="display: block; width: 100%; max-height: 360px; object-fit: cover;">
+            <div class="lost-detail-photo">
+                <img src="{{ asset('storage/' . $report->photo) }}" alt="{{ $report->title }}">
             </div>
         @endif
 
@@ -55,7 +59,7 @@
         <p class="lost-detail-description">{{ $report->description }}</p>
 
         @if ($report->additional_info)
-            <div class="lost-detail-meta" style="grid-template-columns: 1fr;">
+            <div class="lost-detail-meta lost-detail-meta--single">
                 <div class="lost-detail-meta__item">
                     <span class="lost-detail-meta__label">Informasi Tambahan</span>
                     <span class="lost-detail-meta__value" style="white-space: pre-line;">{{ $report->additional_info }}</span>
@@ -80,7 +84,7 @@
                 <form method="POST" action="{{ route('user.reports.destroy', $report) }}" onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="lost-button lost-button--light" style="border-color: #f0c3bd; color: #8b332c;">Hapus Laporan</button>
+                    <button type="submit" class="lost-button lost-button--danger">Hapus Laporan</button>
                 </form>
             @endif
         </div>

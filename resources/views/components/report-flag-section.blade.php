@@ -10,14 +10,14 @@
 @endphp
 
 @if ($canFlag)
-    <section class="mt-4 pt-3" style="border-top: 1px dashed #e8dec2;" aria-labelledby="judul-flag">
+    <section class="lost-flag-section" aria-labelledby="judul-flag">
         @if ($userHasOpenFlag)
             <p class="lost-page-intro mb-0" role="status">
                 <strong>Laporan Mencurigakan Terkirim:</strong> Anda telah menandai laporan ini untuk ditinjau oleh admin.
             </p>
         @else
             <details @if ($errors->has('reason') || $errors->has('details') || $errors->has('flag')) open @endif>
-                <summary id="judul-flag" class="lost-text-link" style="cursor: pointer; list-style: none;">
+                <summary id="judul-flag" class="lost-text-link lost-flag-summary">
                     ⚠ Laporkan konten ini sebagai mencurigakan
                 </summary>
 
@@ -53,7 +53,7 @@
                     </div>
 
                     <div class="lost-form-actions">
-                        <button type="submit" class="lost-button lost-button--light" style="border-color: #f0c3bd; color: #8b332c;">
+                        <button type="submit" class="lost-button lost-button--danger">
                             Kirim Laporan Mencurigakan
                         </button>
                     </div>
