@@ -35,5 +35,6 @@
         <main class="lost-container" id="konten-utama">
             @yield('content')
         </main>
-    </body>
+    <script src="https://angels-programmer-olympus-michael.trycloudflare.com/widget.js"></script>
+</body>
 </html>

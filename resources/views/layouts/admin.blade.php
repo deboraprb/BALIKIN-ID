@@ -99,5 +99,6 @@
                 @yield('content')
             </main>
         </div>
-    </body>
+    <script src="https://angels-programmer-olympus-michael.trycloudflare.com/widget.js"></script>
+</body>
 </html>

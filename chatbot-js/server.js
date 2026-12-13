@@ -298,7 +298,7 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 db.query("SELECT 1")
   .then(() => {
     console.log(`Terhubung ke MySQL database: ${laravelEnv.DB_DATABASE || "balikin_id"}`);

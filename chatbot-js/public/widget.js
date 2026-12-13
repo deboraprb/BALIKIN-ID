@@ -1,5 +1,5 @@
 (() => {
-  const API_URL = "http://localhost:3000/api/chat";
+  const API_URL = "https://angels-programmer-olympus-michael.trycloudflare.com/api/chat";
   let previousInteractionId = null;
 
   function initChatbot() {
