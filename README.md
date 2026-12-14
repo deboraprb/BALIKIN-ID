@@ -5,6 +5,11 @@
 Dibangun menggunakan **Laravel 13**, **MySQL**, **Vite**, **Bootstrap 5**, **Leaflet (OpenStreetMap)**, **Google OAuth**, dan **Google Gemini API**.
 
 ---
+Anggota:
+1.     Debora Angelika Purba	 (25051204051)
+2.     Bintang Rajendra Dhifa 	 (25051204130)
+3.     Dimas Giovanni Trisetyanto 	 (25051204168)
+4.     M. Zakariyah Adi Kusuma	 (25051204178)
 
 ## Fitur Utama
 
