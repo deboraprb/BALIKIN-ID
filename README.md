@@ -37,8 +37,8 @@ Dibangun menggunakan **Laravel 13**, **MySQL**, **Vite**, **Bootstrap 5**, **Lea
 ### Langkah Setup
 1. **Clone repository**
    ```bash
-   git clone https://github.com/deboraprb/BALIKIN-ID.git
-   cd BALIKIN-ID
+   git clone https://github.com/deboraprb/balikin.id
+   cd balikin.id
    ```
 
 2. **Install dependencies**
