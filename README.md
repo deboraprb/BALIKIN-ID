@@ -1,6 +1,6 @@
-# Balikin.ID
+# balikin.id
 
-**Balikin.ID** adalah platform *Lost & Found* berbasis web untuk membantu pengguna melaporkan, mencari, mencocokkan, dan mengklaim barang hilang maupun barang temuan secara aman dan terverifikasi.
+**balikin.id** adalah platform *Lost & Found* berbasis web untuk membantu pengguna melaporkan, mencari, mencocokkan, dan mengklaim barang hilang maupun barang temuan secara aman dan terverifikasi.
 
 Dibangun menggunakan **Laravel 13**, **MySQL**, **Vite**, **Bootstrap 5**, **Leaflet (OpenStreetMap)**, **Google OAuth**, dan **Google Gemini API**.
 
